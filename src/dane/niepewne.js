@@ -15,4 +15,5 @@ export const niepewne = [
   ['Gaszenie pojazdu elektrycznego', 'SZP podaje kąt rozproszenia, odległości i wydajności dla konkretnych prądów.', 'Na stronie: odesłanie do SZP, bez liczb.'],
   ['Wersja programu OSP', 'Otwarty plik ma niewypełnioną datę.', 'Do potwierdzenia, czy to wersja obowiązująca.'],
   ['Prawo do zestawu pytań KG PSP', 'Zestaw ma klauzulę „do wykorzystania służbowego”.', 'Wszystkie pytania na stronie są własne.'],
+  ['Liczba jednostek OSP w KSRG', 'Strona KG PSP podaje 5363 jednostki (wersja z 10.11.2026). Inne strony komend podają 5085, 5155 i 5284, zależnie od daty.', 'Ciekawostka w rozdziale 10.1. Sprawdzić aktualną liczbę.'],
 ];

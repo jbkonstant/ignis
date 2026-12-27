@@ -13,21 +13,20 @@ const rada = rady[r.id], ciek = ciekawostki[r.id];
 const kody = [...new Set([...r.p.flatMap(([, z]) => z.split(' ')), ...[rada, ciek].filter(Boolean).map((x) => x[1])])];
 const nr = (k) => kody.indexOf(k) + 1;
 ---
-<Baza tytul={r.t} opis={r.po} ciemna>
-  <article class="rozdzial">
-    <header class="czolo"><p class="gdzie"><a href={u('/kursy')}>Kurs {kurs.nr}. {kurs.t}</a></p>
-      <h1><span>{r.nr}</span>{r.t}</h1><p class="po"><strong>Po co to na akcji.</strong> {r.po}</p></header>
-    <div class="tekst">{r.p.map(([t, z]) => <p>{t} <span class="przypis">{z.split(' ').map((k) => <a href={'#' + k} aria-label={`Źródło ${kody.indexOf(k) + 1}`}>{kody.indexOf(k) + 1}</a>)}</span></p>)}</div>
-    {r.dsp && <p class="dsp"><strong>DO SPRAWDZENIA:</strong> {r.dsp}</p>}
-    <section class="symulator" id="symulator"><div class="sym-t"><h2>{sym.t}</h2><p>{sym.z}</p></div>
+<Baza tytul={r.t} opis={r.po}>
+  <article class="rozdzial w str">
+    <header class="tyt"><p class="gdzie"><a href={u('/kurs')}>Kurs</a> / {kurs.t}</p><h1>{r.t}</h1><p>{r.po}</p></header>
+    <div class="uklad"><div class="tekst">{r.p.map(([t, z]) => <p>{t} <span class="przypis">{z.split(' ').map((k) => <a href={'#' + k} aria-label={`Źródło ${nr(k)}`}>{nr(k)}</a>)}</span></p>)}
+      {r.dsp && <p class="dsp"><strong>DO SPRAWDZENIA:</strong> {r.dsp}</p>}</div>
+      <aside class="obok" aria-label="Rada i ciekawostka">{[['Rada', rada], ['Ciekawostka', ciek]].filter(([, x]) => x).map(([t, x]) => <section class={t === 'Rada' ? 'panel rada' : 'panel'}><h2>{t}</h2><p>{x[0]} <span class="przypis"><a href={'#' + x[1]} aria-label={`Źródło ${nr(x[1])}`}>{nr(x[1])}</a></span></p></section>)}</aside></div>
+    {sym && <section class="symulator" id="symulator"><div class="sym-t"><h2>{sym.t}</h2><p>{sym.z}</p></div>
       <div class="sym" data-sym={r.sym} data-start={JSON.stringify(r.start ?? {})}><noscript>Symulator wymaga JavaScriptu.</noscript></div>
-      <p class="nie-pokazuje"><strong>Czego nie pokazuje.</strong> {sym.nie}{r.sym === 'mieszkanie' && <> <a href={u('/model')}>Jak to jest liczone</a></>}</p></section>
-    {(rada || ciek) && <section class="dodatki">{rada && <div><h2>Rada</h2><p>{rada[0]} <span class="przypis"><a href={'#' + rada[1]} aria-label={`Źródło ${nr(rada[1])}`}>{nr(rada[1])}</a></span></p></div>}{ciek && <div><h2>Ciekawostka</h2><p>{ciek[0]} <span class="przypis"><a href={'#' + ciek[1]} aria-label={`Źródło ${nr(ciek[1])}`}>{nr(ciek[1])}</a></span></p></div>}</section>}
+      <p class="nie-pokazuje"><strong>Czego nie pokazuje.</strong> {sym.nie}{r.sym === 'mieszkanie' && <> <a href={u('/model')}>Jak to jest liczone</a></>}</p></section>}
     <section class="zapamietaj"><h2>Zapamiętaj</h2><ul>{r.zap.map((z) => <li>{z}</li>)}</ul></section>
-    <section><h2>Sprawdź się</h2><p class="mala">Pytanie własne, nie z oficjalnego egzaminu.</p><div id="pytanie" data-r={JSON.stringify({ id: r.id, q: r.q })}><noscript>{r.q.t}</noscript></div></section>
-    <section><h2>Słowniczek</h2><dl>{r.slow.map(([a, b]) => <><dt>{a}</dt><dd>{b}</dd></>)}</dl></section>
+    <section><h2>Sprawdź się</h2><p class="mala">Pytanie własne, nie z oficjalnego egzaminu. <a href={u('/pytania#' + kurs.id)}>Więcej pytań z tego tematu</a></p><div id="pytanie" data-r={JSON.stringify({ id: r.id, q: r.q })}><noscript>{r.q.t}</noscript></div></section>
+    <section class="slowniczek"><h2>Słowniczek</h2><dl>{r.slow.map(([a, b]) => <><dt>{a}</dt><dd>{b}</dd></>)}</dl></section>
     <section class="zrodla"><h2>Źródła</h2><ol>{kody.map((k) => <li id={k}><a href={zrodla[k].u}>{zrodla[k].t}</a>. {zrodla[k].d}. Sprawdzono {SPRAWDZONO}.</li>)}</ol></section>
-    <nav class="dalej" aria-label="Rozdziały">{pop ? <a href={u('/kurs/' + pop.id)}>Poprzedni: {pop.nr} {pop.t}</a> : <span />}{nast && <a href={u('/kurs/' + nast.id)}>Następny: {nast.nr} {nast.t}</a>}</nav>
+    <nav class="dalej" aria-label="Rozdziały">{pop ? <a href={u('/kurs/' + pop.id)} class="przycisk">Poprzedni: {pop.t}</a> : <span />}{nast && <a href={u('/kurs/' + nast.id)} class="przycisk glowny">Następny: {nast.t}</a>}</nav>
   </article>
 </Baza>
 <script>

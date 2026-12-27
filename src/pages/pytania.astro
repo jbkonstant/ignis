@@ -1,0 +1,37 @@
+---
+import Baza from '../layouts/Baza.astro';
+import { pytania } from '../dane/pytania.js';
+import { kursy } from '../dane/kursy.js';
+import { dlaKursu } from '../dane/rozdzialy.js';
+import { u } from '../dane/strona.js';
+const tematy = kursy.filter((k) => dlaKursu(k.nr).length);
+---
+<Baza tytul="Baza pytań"><div class="w str">
+  <header class="tyt"><h1>Baza pytań</h1><p>{pytania.length} pytań z wyjaśnieniem każdej odpowiedzi. To pytania własne, a nie oficjalny zestaw egzaminacyjny.</p></header>
+  <div class="baza" id="baza" data-d={JSON.stringify(pytania)} data-u={u('/kurs/')}>
+    <nav class="tematy" aria-label="Tematy">
+      <a href="#wszystkie" data-t="wszystkie">Wszystkie <b></b></a>
+      <a href="#powtorki" data-t="powtorki">Powtórki <b></b></a>
+      <span>Tematy</span>
+      {tematy.map((k) => <a href={'#' + k.id} data-t={k.id} data-k={k.nr}>{k.t} <b></b></a>)}
+    </nav>
+    <section aria-live="off"><div class="pasek-p"><h2 id="tt" tabindex="-1"></h2><span id="ile"></span></div><div class="tor"><i id="tor"></i></div>
+      <div id="karta"></div><p id="pusto" class="panel" hidden></p>
+      <div class="rzad" id="ruch"><button type="button" id="wstecz">Poprzednie</button><button type="button" id="nast">Następne</button><a id="roz" class="lnk" href="#"></a></div>
+      <p class="mala usuwanie"><button type="button" class="lnk" id="usun">Usuń mój postęp z tej przeglądarki</button> <span id="info" role="status"></span></p></section>
+  </div></div></Baza>
+<script>
+  import { pytanie } from '../scripts/pytanie.js'; import { czytaj, usun } from '../scripts/postep.js';
+  const $ = (i: string) => document.getElementById(i)!, B = $('baza'), D: any[] = JSON.parse(B.dataset.d!), L = [...B.querySelectorAll<HTMLElement>('[data-t]')];
+  let lista: any[] = [], i = 0, temat = '';
+  const zbior = (a: HTMLElement) => a.dataset.t === 'wszystkie' ? D : a.dataset.t === 'powtorki' ? (() => { const p = czytaj(); return D.filter((x) => p[x.id] === 0); })() : D.filter((x) => x.k === +a.dataset.k!);
+  const licz = () => { const p = czytaj(); for (const a of L) { const z = zbior(a), o = z.filter((x) => p[x.id] === 1).length; a.querySelector('b')!.textContent = a.dataset.t === 'powtorki' ? String(z.length) : `${o}/${z.length}`; } };
+  const pokaz = () => { const r = lista[i]; $('karta').replaceChildren(); $('ruch').hidden = !r; $('pusto').hidden = !!r; $('ile').textContent = r ? `${i + 1} z ${lista.length}` : ''; $('tor').style.width = r ? (i + 1) / lista.length * 100 + '%' : '0';
+    if (!r) { $('pusto').textContent = 'Nie masz teraz pytań do powtórki. Trafiają tu pytania z błędną odpowiedzią i znikają po dobrej.'; return; }
+    pytanie($('karta'), r, { po: licz }); ($('wstecz') as HTMLButtonElement).disabled = i === 0; ($('nast') as HTMLButtonElement).disabled = i === lista.length - 1; const a = $('roz') as HTMLAnchorElement; a.href = B.dataset.u + r.r; a.textContent = `Rozdział: ${r.rt}`; };
+  const wybierz = () => { temat = location.hash.slice(1); const a = L.find((x) => x.dataset.t === temat) ?? L[0]; for (const x of L) x.toggleAttribute('aria-current', x === a); a.setAttribute('aria-current', 'true'); lista = zbior(a); i = 0; $('tt').textContent = a.firstChild!.textContent!.trim(); licz(); pokaz(); };
+  const idz = (d: number) => { i += d; pokaz(); ($('karta').querySelector('input') as HTMLElement)?.focus({ preventScroll: true }); $('tt').scrollIntoView({ block: 'nearest' }); };
+  $('nast').onclick = () => idz(1); $('wstecz').onclick = () => idz(-1); addEventListener('hashchange', wybierz);
+  $('usun').onclick = () => { usun(); wybierz(); $('info').textContent = 'Postęp usunięty.'; };
+  wybierz();
+</script>

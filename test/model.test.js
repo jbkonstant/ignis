@@ -4,7 +4,8 @@ import { Mieszkanie } from '../src/sym/pole.js';
 import { linia, strata100, odwrotBezPunktu, powietrze, poziom } from '../src/sym/wzory.js';
 import { rozdzialy } from '../src/dane/rozdzialy.js';
 import { zrodla } from '../src/dane/zrodla.js';
-import { rady, ciekawostki, poPozarze, wDomu, inne } from '../src/dane/rady.js';
+import { rady, ciekawostki } from '../src/dane/rady.js';
+import { pytania, kolejne } from '../src/dane/pytania.js';
 
 // jeden pożar przy zamkniętych drzwiach, potem trzy różne decyzje w 240. sekundzie
 function do_(m, t, h = []) { while (m.t < t) { m.krok(.05); if (Math.round(m.t * 20) % 40 === 0) h.push(m.pomiar()); } return h; }
@@ -24,7 +25,8 @@ test('linia, powietrze, kierowanie', () => {
   assert.equal(odwrotBezPunktu(300), 180); assert.equal(powietrze({ p: 300, butla: 6, q: 60, dojscie: 5, mnoznik: 1 }).odwrot, 110); assert.equal(poziom(1, true), 'taktyczny'); assert.equal(poziom(1, false), 'interwencyjny');
 });
 test('treść: każdy akapit i rada ma źródło, pytanie ma jedną dobrą odpowiedź', () => {
-  for (const r of rozdzialy) { for (const [, z] of r.p) for (const k of z.split(' ')) assert.ok(zrodla[k], r.nr + ' ' + k); assert.equal(r.q.o.filter((x) => x[1]).length, 1, r.nr); assert.ok(r.q.o.every((x) => x[2])); }
-  const id = new Set(rozdzialy.map((r) => r.id)); for (const k of [...Object.keys(rady), ...Object.keys(ciekawostki)]) assert.ok(id.has(k), k);
-  for (const x of [...Object.values(rady), ...Object.values(ciekawostki), ...poPozarze, ...wDomu, ...inne]) assert.ok(zrodla[x[1]]);
+  for (const r of rozdzialy) { for (const [, z] of r.p) for (const k of z.split(' ')) assert.ok(zrodla[k], r.nr + ' ' + k); }
+  for (const p of pytania) { assert.equal(p.q.o.length, 3, p.id); assert.equal(p.q.o.filter((x) => x[1]).length, 1, p.id); assert.ok(p.q.o.every((x) => x[2]), p.id); } assert.equal(new Set(pytania.map((p) => p.id)).size, pytania.length);
+  const id = new Set(rozdzialy.map((r) => r.id)); for (const k of [...Object.keys(kolejne), ...Object.keys(rady), ...Object.keys(ciekawostki)]) assert.ok(id.has(k), k);
+  for (const x of [...Object.values(rady), ...Object.values(ciekawostki)]) assert.ok(zrodla[x[1]]);
 });

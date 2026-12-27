@@ -39,4 +39,4 @@ export function strzalka(g, x, y, dx, gr, kol) {
   if (Math.abs(dx) < 6) return; const s = Math.sign(dx), a = gr * 2.2; g.strokeStyle = g.fillStyle = kol; g.lineWidth = gr; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx - s * a, y); g.stroke();
   g.beginPath(); g.moveTo(x + dx, y); g.lineTo(x + dx - s * a * 1.2, y - a * .8); g.lineTo(x + dx - s * a * 1.2, y + a * .8); g.fill();
 }
-export const FONT = '"Archivo Variable", system-ui, sans-serif';
+export const FONT = '"Saira Variable", system-ui, sans-serif';

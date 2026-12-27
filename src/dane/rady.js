@@ -1,5 +1,15 @@
 // [tekst, źródło]. Klucz to id rozdziału.
 export const rady = {
+  'co-musi-sie-spotkac': ['Gdy gazu jest „za dużo”, żeby się zapalił, nadal zachowaj ostrożność. Dopływ powietrza może przywrócić palną mieszaninę.', 'Z4'],
+  'jak-cieplo-idzie-dalej': ['Sprawdź drugą stronę ściany tam, gdzie przechodzą przez nią stalowe elementy. Stal dobrze przenosi ciepło.', 'Z23'],
+  'moc-pozaru': ['Nie oceniaj wielkości pożaru po samej temperaturze. Zapytaj też, ile się pali i ile ma powietrza.', 'Z23'],
+  'zapalenie-gazow': ['Sprawdzaj przestrzenie obok, nad i pod pożarem. Zgłoś każde miejsce, w którym zbiera się dym.', 'Z30'],
+  'straty-cisnienia': ['Gdy na prądownicy brakuje ciśnienia, najpierw sprawdź, czy wąż nie jest zagięty.', 'Z4'],
+  'rota-zastep-sekcja': ['W meldunku podawaj liczbę ratowników, a nie tylko liczbę zastępów.', 'Z3'],
+  'poziomy-kierowania': ['Po każdym przejęciu kierowania upewnij się, komu teraz meldujesz.', 'Z3'],
+  'fazy-rozwoju': ['Zaplanuj w domu drogę wyjścia, zanim będzie potrzebna. W czasie pożaru możesz mieć na nią tylko kilka minut.', 'Z32'],
+  'ktoredy-plyna-gazy': ['W domu śpij przy zamkniętych drzwiach sypialni. Ograniczają ciepło i dym.', 'Z32'],
+  'dekontaminacja-po-pozarze': ['Nie susz ubrania specjalnego na słońcu.', 'Z14'],
   'paliwo-czy-powietrze': ['Zanim dasz pożarowi powietrze, miej gotową wodę. Otwór bez gaszenia zasila pożar, któremu brakuje tlenu.', 'Z7'],
   'rozgorzenie': ['Nie oceniaj temperatury gazów po krótkim podaniu wody w sufit. Badania UL FSRI wskazują, że taka próba jej nie pokaże.', 'Z31'],
   'wsteczny-ciag': ['Najpierw ustal historię pożaru: kiedy się zaczął i czy pomieszczenie było zamknięte. To mówi więcej niż sam widok drzwi.', 'Z30'],
@@ -14,6 +24,15 @@ export const rady = {
   'pojazdy-elektryczne': ['Odłączając akumulator 12 V, zacznij od bieguna ujemnego, a miejsce i kolejność sprawdź w karcie ratowniczej.', 'Z5'],
 };
 export const ciekawostki = {
+  'rozgorzenie': ['W chwili rozgorzenia do podłogi dociera około 20 kW/m² promieniowania. To mniej więcej dwadzieścia razy tyle, co w słoneczny dzień.', 'Z23'],
+  'co-musi-sie-spotkac': ['Michael Faraday poświęcił świecy cykl sześciu wykładów w Londynie na przełomie 1860 i 1861 roku. Książka, która z nich powstała, jest wznawiana do dziś.', 'Z34'],
+  'paliwo-czy-powietrze': ['Kilogram zużytego tlenu daje średnio 13,1 MJ ciepła. Dla większości materiałów ta wartość różni się najwyżej o około 5%.', 'Z36'],
+  'wsteczny-ciag': ['NIST odtworzył komputerowo wsteczny ciąg płomieni z Nowego Jorku z 1994 roku. Płomień utrzymywał się co najmniej 6,5 minuty. Mieszkanie było ocieplone i szczelne, więc zebrało się w nim dużo niespalonych gazów.', 'Z37'],
+  'kiedy-zawrocic': ['W badaniu z udziałem 13 strażaków osoby o lepszej wydolności zużywały mniej powietrza przy tej samej pracy.', 'Z38'],
+  'kontrola-czasu': ['Amerykańska butla „30-minutowa” wystarcza na 30 minut przy zużyciu 40 litrów na minutę. W badaniu prawdziwych pożarów z 1992 roku starczała średnio na 15 minut, a w skrajnych przypadkach na 8 i 28.', 'Z39'],
+  'rota-zastep-sekcja': ['Według Komendy Głównej PSP do krajowego systemu ratowniczo-gaśniczego należą 5363 jednostki OSP (listopad 2026).', 'Z40'],
+  'poziomy-kierowania': ['Krajowy system ratowniczo-gaśniczy działa od 1995 roku. W pierwszym roku włączono do niego 1664 jednostki OSP.', 'Z41'],
+  'dekontaminacja-po-pozarze': ['Międzynarodowa Agencja Badań nad Rakiem uznała w 2022 roku pracę strażaka za rakotwórczą dla ludzi (grupa 1).', 'Z33'],
   'jak-cieplo-idzie-dalej': ['Skóra ulega zniszczeniu natychmiast w temperaturze około 72 °C. To mniej, niż potrzeba do zagotowania wody.', 'Z23'],
   'fazy-rozwoju': ['Według UL FSRI cztery dekady temu na ucieczkę z domu było około 17 minut od alarmu czujki. Dziś są to około 3 minuty lub mniej, między innymi przez syntetyczne wyposażenie. Dane dotyczą domów w USA.', 'Z32'],
   'ktoredy-plyna-gazy': ['W badaniach UL FSRI w pokojach z otwartymi drzwiami było ponad 1000 °F, czyli około 540 °C. Za zamkniętymi drzwiami średnio poniżej 100 °F, czyli około 38 °C.', 'Z32'],
@@ -23,20 +42,5 @@ export const ciekawostki = {
   'straty-cisnienia': ['Przy 800 l/min i 100 m linii wąż W52 traci według tabeli szkoleniowej 6,6 at, a W110 tylko 0,2 at. To ponad trzydzieści razy mniej.', 'Z29'],
   'drzwi-to-wentylacja': ['W doświadczeniu UL FSRI w sypialni z otwartymi drzwiami stężenie czadu doszło do 10 000 ppm, a w zamkniętej do około 100 ppm.', 'Z32'],
   'pojazdy-elektryczne': ['Akumulator auta elektrycznego potrafił zapalić się ponownie po ponad 20 godzinach.', 'Z5'],
-  'moc-pozaru': ['Skok z 80 W do 1 MW to tyle, co dodanie ponad 12 tysięcy świec.', 'Z23'],
+  'moc-pozaru': ['Mocy pożaru nie mierzy się termometrem. Laboratoria sprawdzają, ile tlenu ubyło w spalinach. Zależność, na której to polega, opisał W. M. Thornton już w 1917 roku.', 'Z35'],
 };
-export const poPozarze = [
-  ['Najpierw spłucz lub zmieć z siebie najgrubszy brud i odejdź od spalin pojazdów.', 'Z14'],
-  ['Rękawice, hełm i aparat zdejmuj, gdy nadal oddychasz powietrzem z butli.', 'Z14'],
-  ['Kurtkę zdejmuj brudną stroną do środka. Potem maska FFP3, czyste rękawiczki i chusteczki do twarzy oraz szyi.', 'Z14'],
-  ['Brudny sprzęt zamknij w workach i nie wieź go w kabinie, jeśli jest inna możliwość.', 'Z14'],
-  ['Umyj skórę najlepiej w ciągu godziny od kontaktu z dymem.', 'Z14'],
-  ['W drodze powrotnej wypij co najmniej pół litra płynu.', 'Z14'],
-  ['Nie susz ubrania specjalnego na słońcu.', 'Z14'],
-];
-export const wDomu = [
-  ['Śpij przy zamkniętych drzwiach sypialni. Zamknięte drzwi ograniczają ciepło i dym.', 'Z32'],
-  ['Wychodząc z palącego się mieszkania, zamknij za sobą drzwi. Pożar dostanie mniej powietrza.', 'Z7'],
-  ['Zaplanuj drogę wyjścia wcześniej. W czasie pożaru możesz mieć na nią tylko kilka minut.', 'Z32'],
-];
-export const inne = [['Międzynarodowa Agencja Badań nad Rakiem uznała pracę strażaka za rakotwórczą dla ludzi (grupa 1). Ocenę wydano w 2022 r. Wcześniej była to grupa 2B, „przypuszczalnie rakotwórcza”.', 'Z33']];

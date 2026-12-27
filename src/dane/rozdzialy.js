@@ -337,5 +337,22 @@ export const rozdzialy = [
     ['Zostaje interwencyjny, bo sił jest mniej niż kompania', false, 'Wielkość sił to nie jedyne kryterium. Liczy się też grupa specjalistyczna.'],
     ['Od razu powstaje poziom strategiczny', false, 'Ten poziom dotyczy sił większych niż batalion lub odwodu większego niż kompania.'],
   ] } },
+{ k: 11, nr: '11.1', id: 'dekontaminacja-po-pozarze', t: 'Dekontaminacja po pożarze',
+  po: 'Pożar kończy się na miejscu, ale sadza i gazy jadą dalej na ubraniu, skórze i sprzęcie.',
+  p: [
+    ['Sadza i osady zostają na ubraniu, rękawicach, hełmie i aparacie. Dopóki ich nie usuniesz, nadal masz z nimi kontakt. Dlatego oczyszczanie zaczyna się jeszcze przy pożarze.', 'Z14'],
+    ['Liczy się kolejność. Najpierw spłucz lub zmieć największy brud, z dala od spalin pojazdów. Rękawice, hełm i aparat zdejmuj, gdy nadal oddychasz powietrzem z butli.', 'Z14'],
+    ['Kurtkę zdejmij brudną stroną do środka. Potem załóż maskę FFP3 i czyste rękawiczki, a twarz i szyję przetrzyj chusteczkami.', 'Z14'],
+    ['Brudny sprzęt zamknij w workach. Nie wieź go w kabinie, jeśli jest inna możliwość. Skórę umyj najlepiej w ciągu godziny od kontaktu z dymem, a w drodze powrotnej wypij co najmniej pół litra płynu.', 'Z14'],
+    ['Wniosek: najdłużej chroń drogi oddechowe. Aparat zdejmuje się pod koniec, a nie na początku.', 'Z14'],
+  ],
+  slow: [['Dekontaminacja wstępna', 'Usunięcie największych zanieczyszczeń na miejscu zdarzenia.'], ['FFP3', 'Klasa maski filtrującej o wysokiej skuteczności wobec pyłów.']],
+  zap: ['Najpierw brud, potem ubranie, na końcu ochrona oddechu.', 'Brudny sprzęt jedzie w worku.', 'Skóra umyta w ciągu godziny.'],
+  dsp: 'Kolejność pochodzi z zaleceń z 2022 r. Pierwszeństwo ma procedura Twojej jednostki.',
+  q: { t: 'Kiedy zdejmuje się rękawice i hełm po wyjściu z pożaru?', o: [
+    ['Dopiero w remizie, po powrocie', false, 'Zanieczyszczenia pojechałyby wtedy z Tobą w kabinie.'],
+    ['Po zdjęciu maski, żeby lepiej widzieć', false, 'Pył z ubrania trafiłby wtedy do dróg oddechowych.'],
+    ['Po wstępnym oczyszczeniu, gdy nadal oddychasz powietrzem z butli', true, 'Maska chroni oddech w chwili, gdy ruszasz brudne elementy.'],
+  ] } },
 ];
 export const dlaKursu = (nr) => rozdzialy.filter((r) => r.k === nr);

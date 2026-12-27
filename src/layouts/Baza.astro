@@ -1,10 +1,10 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/saira/wdth.css';
 import '../styles/global.css';
 import { NAZWA, REPO, u } from '../dane/strona.js';
-const { tytul, ciemna = false, start = false, opis = 'Bezpłatna, interaktywna nauka teorii pożarnictwa po polsku: mechanizmy, symulatory i pytania z wyjaśnieniami.' } = Astro.props;
-const menu = [['/kursy', 'Kursy'], ['/symulatory', 'Symulatory'], ['/rady', 'Rady i ciekawostki'], ['/powtorki', 'Powtórki'], ['/egzamin', 'Egzamin próbny']];
-const tu = Astro.url.pathname.replace(/\/$/, '');
+const { tytul, start = false, opis = 'Bezpłatna, interaktywna nauka teorii pożarnictwa po polsku: kurs, symulacje, baza pytań i egzamin próbny.' } = Astro.props;
+const menu = [['/kurs', 'Kurs'], ['/pytania', 'Baza pytań'], ['/egzamin', 'Egzamin'], ['/symulacje', 'Symulacje']];
+const tu = Astro.url.pathname.replace(/\.html$/, '').replace(/\/?$/, '/');
 ---
 <!doctype html>
 <html lang="pl">
@@ -16,14 +16,16 @@ const tu = Astro.url.pathname.replace(/\/$/, '');
   <meta name="robots" content="noindex" />
   <link rel="icon" href={u('/ikona.svg')} type="image/svg+xml" />
 </head>
-<body class={ciemna ? 'ciemna' : ''}>
+<body>
   <a class="pomin" href="#tresc">Przejdź do treści</a>
-  <p class="ostrzezenie"><strong>Wersja robocza, przed weryfikacją instruktora.</strong> <span>Strona uczy teorii. Nie zastępuje szkolenia, ćwiczeń, instrukcji sprzętu ani poleceń dowódcy.</span></p>
-  {!start && <header class="gora"><a class="nazwa" href={u('/')}>{NAZWA}</a>
-    <nav aria-label="Główna">{menu.map(([h, t]) => <a href={u(h)} aria-current={tu.endsWith(h) ? 'page' : undefined}>{t}</a>)}</nav></header>}
+  <header class="gora"><div class="w">
+    <a class="logo" href={u('/')} aria-label={`${NAZWA}, strona główna`}><span aria-hidden="true">Ign<i>ı<svg viewBox="0 0 10 16"><path d="M5 0c.6 3.300 4.600 5.600 4.600 10A4.600 4.600 0 0 1 5 15.500 4.600 4.600 0 0 1 .4 10.500C.4 8 2 6.900 2.600 5c.7.700 1.100 1.400 1.300 2.300C5.100 5.400 5.400 2.800 5 0z" /></svg></i>s</span></a>
+    <nav aria-label="Główna">{menu.map(([h, t]) => <a href={u(h)} aria-current={tu.startsWith(u(h) + '/') ? 'page' : undefined}>{t}</a>)}</nav></div></header>
+  {!start && <p class="uwaga-g"><strong>Wersja robocza.</strong> Strona uczy teorii. Nie zastępuje szkolenia ani poleceń dowódcy.</p>}
   <main id="tresc"><slot /></main>
-  <footer class="dol"><p>Strona jest niezależna. Nie jest prowadzona ani zatwierdzona przez PSP, OSP ani inną służbę.</p>
-    <nav aria-label="Dokumenty"><a href={u('/zrodla')}>Źródła</a><a href={u('/do-sprawdzenia')}>Do sprawdzenia</a><a href={u('/regulamin')}>Regulamin</a><a href={u('/prywatnosc')}>Prywatność</a><a href={REPO + '/issues'}>Zgłoś błąd</a></nav></footer>
+  <footer class={start ? 'dol na-start' : 'dol'}><div class="w">
+    <p><strong>Wersja robocza, przed weryfikacją instruktora.</strong> Strona uczy teorii. Nie zastępuje szkolenia, ćwiczeń, instrukcji sprzętu ani poleceń dowódcy. Jest niezależna: nie prowadzi jej ani nie zatwierdza PSP, OSP ani inna służba.</p>
+    <nav aria-label="Dokumenty"><a href={u('/zrodla')}>Źródła</a><a href={u('/do-sprawdzenia')}>Do sprawdzenia</a><a href={u('/regulamin')}>Regulamin</a><a href={u('/prywatnosc')}>Prywatność</a><a href={REPO + '/issues'}>Zgłoś błąd</a></nav></div></footer>
   <script>import '../scripts/symulatory.js';</script>
 </body>
 </html>

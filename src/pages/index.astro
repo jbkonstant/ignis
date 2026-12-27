@@ -1,18 +1,11 @@
 ---
 import Baza from '../layouts/Baza.astro';
-import { NAZWA, HASLO, u } from '../dane/strona.js';
-const rubryki = [
-  ['/kursy', 'Kursy', 'Krótkie rozdziały: mechanizm, wniosek, pytanie'],
-  ['/symulatory', 'Symulatory', 'Zmień warunki i zobacz skutek'],
-  ['/rady', 'Rady i ciekawostki', 'Z dokumentów straży i badań pożarowych'],
-  ['/powtorki', 'Powtórki', 'Pytania, w których był błąd'],
-  ['/egzamin', 'Egzamin próbny', '15 pytań z wyjaśnieniami'],
-];
+import { u } from '../dane/strona.js';
 ---
-<Baza ciemna start>
-  <div class="start">
-    <div class="start-t"><h1>{NAZWA}</h1><p class="haslo">{HASLO}</p></div>
-    <nav class="rubryki" aria-label="Rubryki"><ul>{rubryki.map(([h, t, o]) => <li><a href={u(h)}><span>{t}</span><small>{o}</small></a></li>)}</ul></nav>
-    <div class="start-s" data-sym="mieszkanie" data-start='{"bohater":true,"tlo":true}'></div>
-  </div>
+<Baza start>
+  <section class="start"><div class="plomien" id="plomien"></div>
+    <div class="w"><h1>Zrozum<br />ogień</h1><p>Teoria pożarnictwa. Bezpłatnie i&nbsp;bez konta.</p><a class="przycisk glowny" href={u('/kurs')}>Zacznij kurs</a></div>
+    <p class="uwaga">Strona uczy teorii. Nie zastępuje szkolenia ani poleceń dowódcy.</p>
+  </section>
 </Baza>
+<script>import { ogien } from '../scripts/ogien.js'; ogien(document.getElementById('plomien')!);</script>

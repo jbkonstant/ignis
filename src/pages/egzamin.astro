@@ -1,7 +1,7 @@
 ---
 import Baza from '../layouts/Baza.astro';
-import { rozdzialy } from '../dane/rozdzialy.js';
-const d = rozdzialy.map(({ id, q }) => ({ id, q }));
+import { pytania } from '../dane/pytania.js';
+const d = pytania.map(({ id, q }) => ({ id, q }));
 ---
 <Baza tytul="Egzamin próbny"><div class="waska"><h1>Egzamin próbny</h1>
   <p>15 losowych pytań, każde z jedną dobrą odpowiedzią. Wyjaśnienia zobaczysz na końcu.</p>

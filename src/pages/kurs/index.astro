@@ -1,0 +1,21 @@
+---
+import Baza from '../../layouts/Baza.astro';
+import { u } from '../../dane/strona.js';
+import { kursy } from '../../dane/kursy.js';
+import { dlaKursu, rozdzialy } from '../../dane/rozdzialy.js';
+const gotowe = kursy.filter((k) => dlaKursu(k.nr).length), reszta = kursy.filter((k) => k.czeka.length);
+---
+<Baza tytul="Kurs"><div class="w str">
+  <header class="tyt"><h1>Kurs</h1><p>Idź po kolei: każdy rozdział korzysta z poprzednich. Najpierw mechanizm, potem wniosek na akcję, rada i pytanie.</p>
+    <a class="przycisk glowny" id="dalej" href={u('/kurs/' + rozdzialy[0].id)}>Zacznij od początku</a></header>
+  <ol class="spis">{gotowe.map((k) => <li><div class="kurs-t"><h2>{k.t}</h2><p>{k.o}</p></div>
+    <ul class="panel">{dlaKursu(k.nr).map((x) => <li><a href={u('/kurs/' + x.id)} data-r={x.id}><i></i><span>{x.t}</span></a></li>)}</ul></li>)}</ol>
+  <details class="panel plan"><summary>W przygotowaniu: {reszta.reduce((s, k) => s + k.czeka.length, 0)} rozdziałów</summary><p>Pojawią się, gdy ich źródła zostaną przeczytane.</p><dl>{reszta.map((k) => <><dt>{k.t}</dt><dd>{k.czeka.join(', ')}</dd></>)}</dl></details>
+</div></Baza>
+<script>
+  import { czytaj } from '../../scripts/postep.js';
+  const p = czytaj(), a = [...document.querySelectorAll<HTMLAnchorElement>('[data-r]')];
+  for (const x of a) if (x.dataset.r! in p) { const d = p[x.dataset.r!]; x.classList.add(d ? 'zal' : 'pow'); const s = document.createElement('small'); s.textContent = d ? 'zaliczone' : 'do powtórki'; x.append(s); }
+  const n = a.find((x) => p[x.dataset.r!] !== 1), g = document.getElementById('dalej') as HTMLAnchorElement;
+  if (n && n !== a[0]) { g.href = n.href; g.textContent = 'Kontynuuj: ' + n.querySelector('span')!.textContent; }
+</script>

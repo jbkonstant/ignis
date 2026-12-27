@@ -9,5 +9,5 @@ export const kursy = [
   { nr: 8, id: 'chemia', t: 'Zagrożenia chemiczne', o: 'Rozpoznanie, strefy, gazy i czad.', czeka: ['Tablice i nalepki ADR', 'Strefy i wiatr', 'Gazy cięższe i lżejsze od powietrza', 'Czad', 'Mierniki i ich ograniczenia', 'Dekontaminacja wstępna'] },
   { nr: 9, id: 'pierwsza-pomoc', t: 'Kwalifikowana pierwsza pomoc', o: 'Podstawy zgodne z wytycznymi ERC.', czeka: ['Co wolno ratownikowi', 'Ocena poszkodowanego', 'RKO i AED', 'Groźny krwotok', 'Oparzenia i zatrucie dymem', 'Wychłodzenie i udar cieplny'] },
   { nr: 10, id: 'dowodzenie', t: 'Łączność i dowodzenie', o: 'Kto dowodzi i jak rośnie organizacja działań.', czeka: ['Od rozpoznania do rozkazu', 'Rozmowa przez radio', 'Sygnał odwrotu i rota w gotowości'] },
-  { nr: 11, id: 'zdrowie', t: 'Zdrowie strażaka', o: 'Przegrzanie, dekontaminacja, sen i stres.', czeka: ['Przegrzanie', 'Co zostaje na ubraniu i skórze', 'Dekontaminacja po pożarze', 'Sen i praca zmianowa', 'Stres i pomoc'] },
+  { nr: 11, id: 'zdrowie', t: 'Zdrowie strażaka', o: 'Przegrzanie, dekontaminacja, sen i stres.', czeka: ['Przegrzanie', 'Co zostaje na ubraniu i skórze', 'Sen i praca zmianowa', 'Stres i pomoc'] },
 ];

@@ -1,8 +1,0 @@
----
-import Baza from '../layouts/Baza.astro'; import { rady, ciekawostki, poPozarze, wDomu, inne } from '../dane/rady.js'; import { rozdzialy } from '../dane/rozdzialy.js'; import { zrodla } from '../dane/zrodla.js'; import { u } from '../dane/strona.js';
-const zR = (o) => rozdzialy.filter((r) => o[r.id]).map((r) => [...o[r.id], r]);
-const grupy = [['na-akcji', 'Na akcji', zR(rady)], ['po-pozarze', 'Po pożarze', poPozarze], ['w-domu', 'W domu', wDomu], ['ciekawostki', 'Ciekawostki', [...zR(ciekawostki), ...inne]]];
----
-<Baza tytul="Rady i ciekawostki" ciemna><header class="czolo"><h1>Rady i ciekawostki</h1><p class="po">Każda pochodzi z dokumentu straży pożarnej lub instytutu badań pożarowych. Zasady Twojej jednostki i polecenia dowódcy mają pierwszeństwo.</p>
-  <nav class="skoki" aria-label="Na tej stronie">{grupy.map(([id, t]) => <a href={'#' + id}>{t}</a>)}</nav></header>
-  {grupy.map(([id, t, l]) => <section class="grupa" id={id}><h2>{t}</h2><ul>{l.map(([x, k, r]) => <li><p>{x}</p><span><a href={zrodla[k].u}>{zrodla[k].t}</a>{r && <> · <a href={u('/kurs/' + r.id)}>rozdział {r.nr}</a></>}</span></li>)}</ul></section>)}</Baza>
