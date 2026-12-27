@@ -1,7 +1,8 @@
 // Jeden płomień dyfuzyjny z odbiciem. Świecenie sumowane w głąb osiowosymetrycznej powłoki, bez tekstur.
 const FS = `precision highp float; uniform vec2 R, C; uniform float t, S, wiatr;
 float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+// fale zamiast szumu z tablicą skrótów: na części kart graficznych skrót dawał uskok w płomieniu
+float n(vec2 p){ return .5 + .5 * (sin(p.x * 2.1 + p.y * 1.7) * .5 + sin(p.x * 3.7 - p.y * 2.3 + 1.3) * .3 + sin(p.x * 6.1 + p.y * 3.1 + 4.) * .2); }
 vec4 ogien(vec2 p){
   if (p.y < 0. || p.y > 1.12 || abs(p.x) > .55) return vec4(0.);
   float y = p.y, k = y * y;
