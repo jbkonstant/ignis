@@ -15,7 +15,7 @@ void main(){
     float gz = zs > 0. ? exp(-pow((p.z - zz) / zs, 2.)) : 1.; float dym = f.g * f.g * smoothstep(.12, .78, n1 * .62 + n2 * .5) * 1.7 * gest * gz * smoothstep(0., .7, p.x) * smoothstep(0., .9, LH.x - p.x) * smoothstep(0., .55, LH.y - p.y + step(bmin.y + 2.2, 0.) * 0.), para = g.b * .8 * gz; dym *= 1. - .93 * smoothstep(.02, .22, f.b);
     // płomień: strefa spalania z obliczeń, kształt języków z szybko unoszącego się szumu
     float fn = szum(vec3(p.x * 1.05, p.y * .5 - czas * 1.05, p.z * 1.05)) * .62 + szum(vec3(p.x * 2.9, p.y * 1.35 - czas * 2.3, p.z * 2.9 + .5)) * .5; float sz = .55 + clamp((p.y - 1.) * .5, 0., 1.) * 1.1 + moc * .5;
-    float pl = f.b * f.b * exp(-pow((p.z - ogien.z) / sz, 2.)); pl = smoothstep(.40, 1.02, pl * 2.1 + fn * 1.25 - .55) * step(.002, f.b);
+    float pl = f.b * f.b * exp(-pow((p.z - ogien.z) / sz, 2.)); pl = smoothstep(.40, 1.02, pl * 2.1 + fn * 1.25 - .55) * smoothstep(.03, .22, pl);
     float st = dym + para; if (st + pl < .002) continue;
     float nad = texture(tA, uv + vec2(.0, .06)).g, r2 = dot((p - ogien) * vec3(1., .8, .7), (p - ogien) * vec3(1., .8, .7));
     vec3 cien = mix(vec3(.80, .82, .86), vec3(.40, .36, .36), kolor); vec3 sw = cien * (.34 - .20 * nad * nad) + vec3(1., .36, .09) * moc * 1.05 / (1. + r2 * 1.7); vec3 al = mix(vec3(1.), vec3(.95), para / max(st, .001));
