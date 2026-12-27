@@ -28,11 +28,11 @@ export class Pole {
   }
   diagon() { const { nx, ny, bu, bv, diag } = this; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, k = j * nx + i; diag[k] = bu[a] + bu[a + 1] + bv[k] + bv[k + nx]; } }
   adw(a, w, hh, ox, oy, dt, scal) { // półlagranżowskie przenoszenie
-    const { nx, ny, u, v, h, st, tmp } = this, c = dt / h, U = nx + 1;
+    const { nx, ny, u, v, h, st, tmp, bu } = this, c = dt / h, U = nx + 1;
     for (let j = 0; j < hh; j++) for (let i = 0; i < w; i++) {
       const k = j * w + i; if (scal && st[k]) { tmp[k] = a[k]; continue; }
       let uu, vv;
-      if (scal) { const f = j * U + i; uu = (u[f] + u[f + 1]) * .5; vv = (v[k] + v[k + nx]) * .5; }
+      if (scal) { const f = j * U + i; uu = ((bu[f] < .02 ? 0 : u[f]) + (bu[f + 1] < .02 ? 0 : u[f + 1])) * .5; vv = (v[k] + v[k + nx]) * .5; /* zamknięty otwór nie przenosi gazu całym polem */ }
       else if (ox) { uu = a[k]; const i0 = i > 0 ? i - 1 : 0, i1 = i < nx ? i : nx - 1, q = j * nx; vv = (v[q + i0] + v[q + i1] + v[q + nx + i0] + v[q + nx + i1]) * .25; }
       else { vv = a[k]; const j0 = j > 0 ? j - 1 : 0, j1 = j < ny ? j : ny - 1; uu = (u[j0 * U + i] + u[j0 * U + i + 1] + u[j1 * U + i] + u[j1 * U + i + 1]) * .25; }
       let x = kl(i - uu * c, 0, w - 1.001), y = kl(j - vv * c, 0, hh - 1.001); const i0 = x | 0, j0 = y | 0; x -= i0; y -= j0; const q = j0 * w + i0;

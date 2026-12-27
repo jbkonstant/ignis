@@ -17,6 +17,7 @@ const o = kopia(); o.otworz(1, 0); const ho = do_(o, 330), w = kopia(); w.otworz
 test('otwarcie drzwi bez wody podnosi moc i temperaturę', () => { assert.ok(max(ho, 'moc') > hz.at(-1).moc + 700, String(max(ho, 'moc'))); assert.ok(max(ho, 'sufit') > hz.at(-1).sufit + 150); });
 test('woda razem z otwarciem zapobiega wzrostowi', () => { assert.ok(hw.at(-1).moc < 300, String(hw.at(-1).moc)); assert.ok(hw.at(-1).sufit < ho.at(-1).sufit / 2); });
 test('górą drzwi wypływają gazy, dołem napływa powietrze', () => { const sr = (y) => { let s = 0; for (let i = 0; i < 200; i++) { o.krok(.05); s += o.g.predkosc(2.32, .32 + y)[0]; } return s; }; assert.ok(sr(1.85) < 0); assert.ok(sr(.25) > 0); });
+test('przy zamkniętym oknie nic nie pali się na zewnątrz', () => { let q = 0; o.g.prost(9.4, 11.2, .4, 3.5, (k) => { q = Math.max(q, o.g.q[k]); }); assert.ok(q < 2e4, String(q)); });
 test('skala temperatur: poniżej 1250 °C', () => assert.ok(max([...hz, ...ho], 'sufit') < 1250));
 test('linia, powietrze, kierowanie', () => {
   assert.equal(strata100('W52', 200), .7); assert.ok(Math.abs(linia({ q: 200, l75: 0, l52: 100, h: 10, pradownica: 5 }).pompa - 6.7) < 1e-9);
