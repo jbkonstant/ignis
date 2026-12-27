@@ -15,11 +15,11 @@ const nr = (k) => kody.indexOf(k) + 1;
 ---
 <Baza tytul={r.t} opis={r.po} ciemna>
   <article class="rozdzial">
-    <header class="czolo"><p class="gdzie"><a href={u('/#kursy')}>Kurs {kurs.nr}. {kurs.t}</a></p>
+    <header class="czolo"><p class="gdzie"><a href={u('/kursy')}>Kurs {kurs.nr}. {kurs.t}</a></p>
       <h1><span>{r.nr}</span>{r.t}</h1><p class="po"><strong>Po co to na akcji.</strong> {r.po}</p></header>
     <div class="tekst">{r.p.map(([t, z]) => <p>{t} <span class="przypis">{z.split(' ').map((k) => <a href={'#' + k} aria-label={`Źródło ${kody.indexOf(k) + 1}`}>{kody.indexOf(k) + 1}</a>)}</span></p>)}</div>
     {r.dsp && <p class="dsp"><strong>DO SPRAWDZENIA:</strong> {r.dsp}</p>}
-    <section class="symulator"><div class="sym-t"><h2>{sym.t}</h2><p>{sym.z}</p></div>
+    <section class="symulator" id="symulator"><div class="sym-t"><h2>{sym.t}</h2><p>{sym.z}</p></div>
       <div class="sym" data-sym={r.sym} data-start={JSON.stringify(r.start ?? {})}><noscript>Symulator wymaga JavaScriptu.</noscript></div>
       <p class="nie-pokazuje"><strong>Czego nie pokazuje.</strong> {sym.nie}{r.sym === 'mieszkanie' && <> <a href={u('/model')}>Jak to jest liczone</a></>}</p></section>
     {(rada || ciek) && <section class="dodatki">{rada && <div><h2>Rada</h2><p>{rada[0]} <span class="przypis"><a href={'#' + rada[1]} aria-label={`Źródło ${nr(rada[1])}`}>{nr(rada[1])}</a></span></p></div>}{ciek && <div><h2>Ciekawostka</h2><p>{ciek[0]} <span class="przypis"><a href={'#' + ciek[1]} aria-label={`Źródło ${nr(ciek[1])}`}>{nr(ciek[1])}</a></span></p></div>}</section>}

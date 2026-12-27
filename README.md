@@ -1,4 +1,4 @@
-# Teoria pożaru
+# Ignis
 
 Bezpłatna, interaktywna nauka teorii pożarnictwa po polsku. Astro i Three.js, bez kont i bez serwera.
 

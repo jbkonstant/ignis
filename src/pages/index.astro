@@ -1,27 +1,18 @@
 ---
 import Baza from '../layouts/Baza.astro';
 import { NAZWA, HASLO, u } from '../dane/strona.js';
-import { kursy } from '../dane/kursy.js';
-import { dlaKursu, rozdzialy } from '../dane/rozdzialy.js';
-const pierwszy = u('/kurs/' + rozdzialy[0].id);
+const rubryki = [
+  ['/kursy', 'Kursy', 'Krótkie rozdziały: mechanizm, wniosek, pytanie'],
+  ['/symulatory', 'Symulatory', 'Zmień warunki i zobacz skutek'],
+  ['/rady', 'Rady i ciekawostki', 'Z dokumentów straży i badań pożarowych'],
+  ['/powtorki', 'Powtórki', 'Pytania, w których był błąd'],
+  ['/egzamin', 'Egzamin próbny', '15 pytań z wyjaśnieniami'],
+];
 ---
-<Baza ciemna>
-  <section class="bohater">
-    <div class="wstep"><h1>{NAZWA}</h1>
-      <div class="wstep-t"><p class="haslo">{HASLO}</p><p>To jest pożar mieszkania liczony na żywo. Przymknij drzwi, podaj wodę, zmień widok.</p><a class="strzalka" href={pierwszy}>Zacznij od rozdziału 1.1</a></div></div>
-    <div class="sym-duzy" data-sym="mieszkanie" data-start='{"bohater":true}'><noscript>Symulacja wymaga JavaScriptu. Rozdziały można czytać bez niego.</noscript></div>
-    <p class="nie-pokazuje">Uproszczony model do nauki. Nie pokazuje wiatru, konkretnego mieszkania ani warunków przeżycia. Nie wyznacza progu bezpiecznego wejścia. <a href={u('/model')}>Jak to jest liczone</a></p>
-  </section>
-  <section id="kursy" class="spis"><h2>Kursy</h2>
-    <p class="lid">Gotowych jest {rozdzialy.length} rozdziałów. Pozostałe pojawią się, gdy ich źródła zostaną przeczytane.</p>
-    <ol>{kursy.map((k) => { const r = dlaKursu(k.nr); return (
-      <li class={r.length ? '' : 'pusty'}><div class="kurs-t"><span class="nr-k">{k.nr}</span><h3>{k.t}</h3><p>{k.o}</p></div>
-        <div class="kurs-r">{r.length > 0 && <ul>{r.map((x) => <li><a href={u('/kurs/' + x.id)} data-r={x.id}>{x.nr} {x.t}</a></li>)}</ul>}
-          {k.czeka.length > 0 && <details><summary>W przygotowaniu: {k.czeka.length}</summary><ul>{k.czeka.map((c) => <li>{c}</li>)}</ul></details>}</div></li>); })}</ol>
-  </section>
+<Baza ciemna start>
+  <div class="start">
+    <div class="start-t"><h1>{NAZWA}</h1><p class="haslo">{HASLO}</p></div>
+    <nav class="rubryki" aria-label="Rubryki"><ul>{rubryki.map(([h, t, o]) => <li><a href={u(h)}><span>{t}</span><small>{o}</small></a></li>)}</ul></nav>
+    <div class="start-s" data-sym="mieszkanie" data-start='{"bohater":true,"tlo":true}'></div>
+  </div>
 </Baza>
-<script>
-  import { czytaj } from '../scripts/postep.js';
-  const p = czytaj();
-  for (const a of document.querySelectorAll<HTMLElement>('[data-r]')) if (a.dataset.r! in p) { const s = document.createElement('span'); s.className = 'stan'; s.textContent = p[a.dataset.r!] ? 'zaliczone' : 'do powtórki'; a.after(s); }
-</script>
