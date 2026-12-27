@@ -52,5 +52,4 @@ export default async function (root, { drzwi = 0, okno = 0, zad = '', bohater = 
   w.poRozmiarze = () => { geo = true; miejsca(); brudne = true; }; hot.forEach((h) => { h.b.textContent = h.t[+(h.s().v > 0)]; }); if (w.w) miejsca();
   m0 = bohater ? await pobierz('otwarte').catch(() => null) : null; S.postMessage({ typ: 'mieszkanie', h: .08, tempo: 8, wsad: wsad(), mig: m0 }); if (bohater && !spokoj()) { gra = true; S.postMessage({ gra }); } nap();
   petla(ekran, klatka); new IntersectionObserver(([x]) => S.postMessage({ gra: x.isIntersecting && gra })).observe(ekran);
-  if (root.dataset) root._test = { S, w };
 }
