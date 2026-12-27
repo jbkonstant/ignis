@@ -4,6 +4,7 @@ import { rozdzialy } from '../../dane/rozdzialy.js';
 import { kursy } from '../../dane/kursy.js';
 import { zrodla } from '../../dane/zrodla.js';
 import { symulatory } from '../../dane/symulatory.js';
+import { TEMAT } from '../../dane/pytania.js';
 import { rady, ciekawostki } from '../../dane/rady.js';
 import { u, SPRAWDZONO } from '../../dane/strona.js';
 export const getStaticPaths = () => rozdzialy.map((r, i) => ({ params: { id: r.id }, props: { r, pop: rozdzialy[i - 1], nast: rozdzialy[i + 1] } }));
@@ -23,7 +24,7 @@ const nr = (k) => kody.indexOf(k) + 1;
       <div class="sym" data-sym={r.sym} data-start={JSON.stringify(r.start ?? {})}><noscript>Symulator wymaga JavaScriptu.</noscript></div>
       <p class="nie-pokazuje"><strong>Czego nie pokazuje.</strong> {sym.nie}{r.sym === 'mieszkanie' && <> <a href={u('/model')}>Jak to jest liczone</a></>}</p></section>}
     <section class="zapamietaj"><h2>Zapamiętaj</h2><ul>{r.zap.map((z) => <li>{z}</li>)}</ul></section>
-    <section><h2>Sprawdź się</h2><p class="mala">Pytanie własne, nie z oficjalnego egzaminu. <a href={u('/pytania#' + kurs.id)}>Więcej pytań z tego tematu</a></p><div id="pytanie" data-r={JSON.stringify({ id: r.id, q: r.q })}><noscript>{r.q.t}</noscript></div></section>
+    <section><h2>Sprawdź się</h2><p class="mala">Pytanie własne. <a href={u('/pytania#' + TEMAT[r.id])}>Więcej pytań z tego tematu</a></p><div id="pytanie" data-r={JSON.stringify({ id: r.id, q: r.q })}><noscript>{r.q.t}</noscript></div></section>
     <section class="slowniczek"><h2>Słowniczek</h2><dl>{r.slow.map(([a, b]) => <><dt>{a}</dt><dd>{b}</dd></>)}</dl></section>
     <section class="zrodla"><h2>Źródła</h2><ol>{kody.map((k) => <li id={k}><a href={zrodla[k].u}>{zrodla[k].t}</a>. {zrodla[k].d}. Sprawdzono {SPRAWDZONO}.</li>)}</ol></section>
     <nav class="dalej" aria-label="Rozdziały">{pop ? <a href={u('/kurs/' + pop.id)} class="przycisk">Poprzedni: {pop.t}</a> : <span />}{nast && <a href={u('/kurs/' + nast.id)} class="przycisk glowny">Następny: {nast.t}</a>}</nav>

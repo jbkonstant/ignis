@@ -1,0 +1,482 @@
+[
+ {
+  "id": "pozar",
+  "t": "Spalanie i rozwój pożaru",
+  "tematy": [
+   {
+    "id": "spalanie",
+    "t": "Spalanie i wybuch"
+   },
+   {
+    "id": "cieplo",
+    "t": "Ciepło i temperatura pożaru"
+   },
+   {
+    "id": "fazy",
+    "t": "Fazy i rozprzestrzenianie się"
+   },
+   {
+    "id": "grozne",
+    "t": "Rozgorzenie, wsteczny ciąg, zapalenie gazów"
+   },
+   {
+    "id": "dym",
+    "t": "Dym i przepływ gazów"
+   },
+   {
+    "id": "zbiorniki",
+    "t": "Wykipienie, wyrzut i BLEVE"
+   },
+   {
+    "id": "rodzaje",
+    "t": "Rodzaje i wielkość pożarów"
+   },
+   {
+    "id": "lasy",
+    "t": "Pożary lasów"
+   }
+  ]
+ },
+ {
+  "id": "srodki",
+  "t": "Środki gaśnicze",
+  "tematy": [
+   {
+    "id": "grupy",
+    "t": "Grupy pożarów i gaśnice"
+   },
+   {
+    "id": "woda-gas",
+    "t": "Woda jako środek gaśniczy"
+   },
+   {
+    "id": "piana",
+    "t": "Piana i środki pianotwórcze"
+   },
+   {
+    "id": "proszki",
+    "t": "Proszki i gazy gaśnicze"
+   }
+  ]
+ },
+ {
+  "id": "budynki",
+  "t": "Budynki i przepisy przeciwpożarowe",
+  "tematy": [
+   {
+    "id": "rodzaje-bud",
+    "t": "Rodzaje budynków i strefy pożarowe"
+   },
+   {
+    "id": "hydranty",
+    "t": "Hydranty i woda do celów przeciwpożarowych"
+   },
+   {
+    "id": "instalacje",
+    "t": "Instalacje i urządzenia w budynku"
+   },
+   {
+    "id": "drogi",
+    "t": "Drogi ewakuacyjne i pożarowe"
+   },
+   {
+    "id": "zakazy",
+    "t": "Instrukcje, zakazy i materiały niebezpieczne"
+   },
+   {
+    "id": "znaki",
+    "t": "Oznakowanie ścian i dachów"
+   }
+  ]
+ },
+ {
+  "id": "gaszenie",
+  "t": "Taktyka gaśnicza",
+  "tematy": [
+   {
+    "id": "rozpoznanie",
+    "t": "Rozpoznanie"
+   },
+   {
+    "id": "natarcie",
+    "t": "Natarcie, obrona i teren akcji"
+   },
+   {
+    "id": "linie",
+    "t": "Linie, stanowiska i dostarczanie wody"
+   },
+   {
+    "id": "prady",
+    "t": "Prądy wody i chłodzenie gazów"
+   },
+   {
+    "id": "wentylacja",
+    "t": "Wentylacja i kurtyna dymowa"
+   },
+   {
+    "id": "obiekty",
+    "t": "Gaszenie różnych obiektów"
+   },
+   {
+    "id": "ewakuacja",
+    "t": "Ewakuacja ludzi, zwierząt i mienia"
+   }
+  ]
+ },
+ {
+  "id": "sprzet",
+  "t": "Sprzęt pożarniczy",
+  "tematy": [
+   {
+    "id": "pojazdy",
+    "t": "Pojazdy i ich oznaczenia"
+   },
+   {
+    "id": "pompy",
+    "t": "Pompy, ssanie i ciśnienie"
+   },
+   {
+    "id": "armatura",
+    "t": "Węże, prądownice i armatura"
+   },
+   {
+    "id": "pianowy",
+    "t": "Sprzęt pianowy"
+   },
+   {
+    "id": "drabiny",
+    "t": "Drabiny, podnośniki i skokochrony"
+   },
+   {
+    "id": "narzedzia",
+    "t": "Narzędzia, pilarki i przecinarki"
+   },
+   {
+    "id": "hydraulika",
+    "t": "Zestawy hydrauliczne"
+   },
+   {
+    "id": "pneumatyka",
+    "t": "Zestawy pneumatyczne"
+   },
+   {
+    "id": "elektryka",
+    "t": "Agregaty, termowizja i sprzęt izolacyjny"
+   },
+   {
+    "id": "ubior",
+    "t": "Hełmy, ubrania i oznakowanie dowódców"
+   }
+  ]
+ },
+ {
+  "id": "aparaty",
+  "t": "Aparaty powietrzne i bezpieczeństwo roty",
+  "tematy": [
+   {
+    "id": "budowa",
+    "t": "Budowa i użytkowanie aparatu"
+   },
+   {
+    "id": "zapas",
+    "t": "Zapas powietrza i odwrót"
+   },
+   {
+    "id": "rota",
+    "t": "Bezpieczeństwo w strefie zagrożenia"
+   }
+  ]
+ },
+ {
+  "id": "kierowca",
+  "t": "Jazda alarmowa i praca kierowcy",
+  "tematy": [
+   {
+    "id": "dojazd",
+    "t": "Pojazd uprzywilejowany i dojazd"
+   },
+   {
+    "id": "miejsce",
+    "t": "Na miejscu zdarzenia i po akcji"
+   }
+  ]
+ },
+ {
+  "id": "dowodzenie",
+  "t": "Dowodzenie i KSRG",
+  "tematy": [
+   {
+    "id": "sily",
+    "t": "Rota, zastęp, kompania"
+   },
+   {
+    "id": "kierowanie",
+    "t": "Kierowanie działaniami"
+   },
+   {
+    "id": "dokumenty",
+    "t": "Dokumentacja i odwody"
+   }
+  ]
+ },
+ {
+  "id": "techniczne",
+  "t": "Ratownictwo techniczne",
+  "tematy": [
+   {
+    "id": "organizacja",
+    "t": "Organizacja działań na drodze"
+   },
+   {
+    "id": "stabilizacja",
+    "t": "Stabilizacja i wyciągarki"
+   },
+   {
+    "id": "szyby",
+    "t": "Szyby, poduszki i napinacze"
+   },
+   {
+    "id": "dostep",
+    "t": "Dostęp do poszkodowanych"
+   },
+   {
+    "id": "naped",
+    "t": "Akumulatory, napęd elektryczny i gaz"
+   },
+   {
+    "id": "kolej",
+    "t": "Kolej, tramwaje i samoloty"
+   }
+  ]
+ },
+ {
+  "id": "chemia",
+  "t": "Ratownictwo chemiczne",
+  "tematy": [
+   {
+    "id": "adr",
+    "t": "Oznakowanie i przepisy przewozu"
+   },
+   {
+    "id": "wlasciwosci",
+    "t": "Właściwości substancji"
+   },
+   {
+    "id": "wybuch",
+    "t": "Granice wybuchowości i strefy wybuchu"
+   },
+   {
+    "id": "pomiary",
+    "t": "Pomiary, wykrywanie i pH"
+   },
+   {
+    "id": "gazoszczelne",
+    "t": "Ubrania gazoszczelne i ochrona"
+   },
+   {
+    "id": "strefy",
+    "t": "Strefy i prowadzenie działań"
+   },
+   {
+    "id": "toksykologia",
+    "t": "Toksykologia i stężenia dopuszczalne"
+   },
+   {
+    "id": "dekontaminacja",
+    "t": "Dekontaminacja"
+   },
+   {
+    "id": "neutralizacja",
+    "t": "Neutralizacja i sorbenty"
+   },
+   {
+    "id": "pompowanie",
+    "t": "Pompowanie i uszczelnianie"
+   },
+   {
+    "id": "oleje",
+    "t": "Rozlewy olejowe"
+   },
+   {
+    "id": "promieniowanie",
+    "t": "Promieniowanie jonizujące"
+   }
+  ]
+ },
+ {
+  "id": "gruzy",
+  "t": "Poszukiwania i katastrofy budowlane",
+  "tematy": [
+   {
+    "id": "zadania-pr",
+    "t": "Zadania i organizacja"
+   },
+   {
+    "id": "strefa-gr",
+    "t": "Strefa zagrożenia i sygnały"
+   },
+   {
+    "id": "lokalizacja",
+    "t": "Lokalizacja osób"
+   },
+   {
+    "id": "podpory",
+    "t": "Stabilizacja i podpory"
+   },
+   {
+    "id": "przebicia",
+    "t": "Dotarcie i przebicia"
+   },
+   {
+    "id": "ciasne",
+    "t": "Ciasne przestrzenie i instalacje"
+   },
+   {
+    "id": "psy",
+    "t": "Psy ratownicze i grupy poszukiwawcze"
+   }
+  ]
+ },
+ {
+  "id": "woda",
+  "t": "Ratownictwo wodne i nurkowe",
+  "tematy": [
+   {
+    "id": "powodz",
+    "t": "Powódź i wały"
+   },
+   {
+    "id": "lod",
+    "t": "Działania na lodzie"
+   },
+   {
+    "id": "na-wodzie",
+    "t": "Działania na wodzie"
+   },
+   {
+    "id": "nurkowanie",
+    "t": "Nurkowanie: zasady i sprzęt"
+   },
+   {
+    "id": "cisnienie",
+    "t": "Nurkowanie: ciśnienie i zdrowie"
+   }
+  ]
+ },
+ {
+  "id": "kpp",
+  "t": "Kwalifikowana pierwsza pomoc",
+  "tematy": [
+   {
+    "id": "ocena",
+    "t": "Ocena poszkodowanego"
+   },
+   {
+    "id": "rko",
+    "t": "Resuscytacja i AED"
+   },
+   {
+    "id": "krwotoki",
+    "t": "Krwotoki i wstrząs"
+   },
+   {
+    "id": "urazy",
+    "t": "Urazy i stabilizacja"
+   },
+   {
+    "id": "oparzenia",
+    "t": "Oparzenia, wychłodzenie i przegrzanie"
+   },
+   {
+    "id": "zatrucia",
+    "t": "Zatrucia, skażenia i zakażenia"
+   },
+   {
+    "id": "stany",
+    "t": "Drgawki, leki, dzieci i kobiety w ciąży"
+   }
+  ]
+ },
+ {
+  "id": "wysokosc",
+  "t": "Ratownictwo wysokościowe",
+  "tematy": [
+   {
+    "id": "org-wys",
+    "t": "Organizacja i zasady"
+   },
+   {
+    "id": "sprzet-wys",
+    "t": "Karabinki, lonże, uprzęże i przyrządy"
+   },
+   {
+    "id": "liny",
+    "t": "Liny i węzły"
+   },
+   {
+    "id": "stanowiska-wys",
+    "t": "Stanowiska i taśmy"
+   },
+   {
+    "id": "uklady",
+    "t": "Układy wyciągowe"
+   },
+   {
+    "id": "asekuracja",
+    "t": "Asekuracja, zjazd i techniki linowe"
+   },
+   {
+    "id": "studnie",
+    "t": "Studnie, drabiny i kosze"
+   },
+   {
+    "id": "smiglowiec",
+    "t": "Śmigłowiec i lądowisko"
+   }
+  ]
+ },
+ {
+  "id": "lacznosc",
+  "t": "Łączność radiowa",
+  "tematy": [
+   {
+    "id": "kryptonimy",
+    "t": "Kryptonimy i sygnały"
+   },
+   {
+    "id": "korespondencja",
+    "t": "Prowadzenie korespondencji"
+   },
+   {
+    "id": "sieci",
+    "t": "Sieci i kierunki radiowe"
+   },
+   {
+    "id": "kanaly",
+    "t": "Kanały na akcji i w drodze"
+   }
+  ]
+ },
+ {
+  "id": "stanowiska",
+  "t": "Stanowiska kierowania",
+  "tematy": [
+   {
+    "id": "zadania-sk",
+    "t": "Zadania i dokumentacja"
+   },
+   {
+    "id": "swd",
+    "t": "SWD PSP i informacja ze zdarzenia"
+   },
+   {
+    "id": "dysponowanie",
+    "t": "Dysponowanie sił"
+   },
+   {
+    "id": "spot",
+    "t": "System SPOT"
+   }
+  ]
+ }
+]

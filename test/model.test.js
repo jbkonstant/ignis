@@ -5,7 +5,8 @@ import { linia, strata100, odwrotBezPunktu, powietrze, poziom } from '../src/sym
 import { rozdzialy } from '../src/dane/rozdzialy.js';
 import { zrodla } from '../src/dane/zrodla.js';
 import { rady, ciekawostki } from '../src/dane/rady.js';
-import { pytania, kolejne } from '../src/dane/pytania.js';
+import fs from 'node:fs';
+import { pytania, kolejne, TEMAT } from '../src/dane/pytania.js';
 
 // jeden pożar przy zamkniętych drzwiach, potem trzy różne decyzje w 240. sekundzie
 function do_(m, t, h = []) { while (m.t < t) { m.krok(.05); if (Math.round(m.t * 20) % 40 === 0) h.push(m.pomiar()); } return h; }
@@ -29,4 +30,12 @@ test('treść: każdy akapit i rada ma źródło, pytanie ma jedną dobrą odpow
   for (const p of pytania) { assert.equal(p.q.o.length, 3, p.id); assert.equal(p.q.o.filter((x) => x[1]).length, 1, p.id); assert.ok(p.q.o.every((x) => x[2]), p.id); } assert.equal(new Set(pytania.map((p) => p.id)).size, pytania.length);
   const id = new Set(rozdzialy.map((r) => r.id)); for (const k of [...Object.keys(kolejne), ...Object.keys(rady), ...Object.keys(ciekawostki)]) assert.ok(id.has(k), k);
   for (const x of [...Object.values(rady), ...Object.values(ciekawostki)]) assert.ok(zrodla[x[1]]);
+});
+test('zestaw KG PSP: komplet 1..1495, każde pytanie w jednym temacie, klucz i rysunki na miejscu', () => {
+  const b = JSON.parse(fs.readFileSync('public/igo.json')), dz = JSON.parse(fs.readFileSync('src/dane/tematy.json')), t = new Map(dz.flatMap((d) => d.tematy.map((x) => [x.id, d.id])));
+  assert.equal(new Set([...t.keys(), ...dz.map((d) => d.id)]).size, t.size + dz.length); assert.deepEqual(new Set(b.map((q) => String(q.n))), new Set([...Array.from({ length: 1495 }, (_, i) => String(i + 1)), '738b'])); assert.equal(b.length, 1496);
+  for (const q of b) { assert.equal(t.get(q.m), q.d, q.n); assert.ok(q.t.length > 4 && q.o.length > 1 && q.o.every(Boolean) && q.o[q.k], String(q.n)); if (q.i) assert.ok(fs.existsSync(`public/igo/${q.n}.webp`)); }
+  for (const r of rozdzialy) assert.ok(t.has(TEMAT[r.id]), r.id);
+  // próbka klucza sprawdzona wzrokowo z drukiem
+  for (const [n, k] of [[1, 0], [4, 1], [10, 2], [39, 1], [599, 0], [1019, 1], [1113 - 913, 2], [1378, 1]]) assert.equal(b.find((q) => q.n === n).k, k, String(n));
 });

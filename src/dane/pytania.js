@@ -1,4 +1,4 @@
-// Wszystkie pytania są własne. Pierwsze pytanie rozdziału stoi przy jego treści, kolejne tutaj.
+// Pytania własne. Oficjalny zestaw KG PSP leży w public/igo.json. Pierwsze pytanie rozdziału stoi przy jego treści, kolejne tutaj.
 // [treść, [[odpowiedź, czy dobra, wyjaśnienie], ...]]
 import { rozdzialy } from './rozdzialy.js';
 const D = true, N = false;
@@ -70,5 +70,12 @@ const kolejne = {
     ['W jakim czasie od kontaktu z dymem najlepiej umyć skórę?', [['W ciągu godziny', D, 'Tak podają zalecenia zespołu KG PSP.'], ['Następnego dnia rano', N, 'Zanieczyszczenia zostałyby na skórze zbyt długo.'], ['Dopiero gdy pojawi się podrażnienie', N, 'Brak podrażnienia nie znaczy, że skóra jest czysta.']]],
     ['Gdzie przewozi się brudny sprzęt po pożarze?', [['W kabinie, obok załogi', N, 'Zanieczyszczenia trafiłyby do powietrza, którym oddycha załoga.'], ['W zamkniętych workach, poza kabiną, jeśli to możliwe', D, 'Worek i osobne miejsce ograniczają przenoszenie zanieczyszczeń.'], ['Rozłożony na słońcu', N, 'Ubrania specjalnego nie należy suszyć na słońcu.']]]],
 };
-export const pytania = rozdzialy.flatMap((r) => [[r.q.t, r.q.o], ...(kolejne[r.id] ?? [])].map(([t, o], i) => ({ id: i ? `${r.id}-${i + 1}` : r.id, k: r.k, r: r.id, nr: r.nr, rt: r.t, q: { t, o } })));
+// rozdział -> temat z tematy.json
+export const TEMAT = {
+  'co-musi-sie-spotkac': 'spalanie', 'jak-cieplo-idzie-dalej': 'cieplo', 'moc-pozaru': 'cieplo', 'fazy-rozwoju': 'fazy', 'paliwo-czy-powietrze': 'fazy', 'ktoredy-plyna-gazy': 'dym',
+  'rozgorzenie': 'grozne', 'wsteczny-ciag': 'grozne', 'zapalenie-gazow': 'grozne', 'czytanie-dymu': 'dym', 'para-i-chlodzenie': 'prady', 'jaki-prad': 'prady', 'straty-cisnienia': 'armatura',
+  'drzwi-to-wentylacja': 'wentylacja', 'zgranie-z-woda': 'wentylacja', 'klatka-schodowa': 'wentylacja', 'kiedy-zawrocic': 'zapas', 'kontrola-czasu': 'zapas', 'pojazdy-elektryczne': 'naped',
+  'rota-zastep-sekcja': 'sily', 'poziomy-kierowania': 'kierowanie', 'dekontaminacja-po-pozarze': 'dekontaminacja',
+};
+export const pytania = rozdzialy.flatMap((r) => [[r.q.t, r.q.o], ...(kolejne[r.id] ?? [])].map(([t, o], i) => ({ id: i ? `${r.id}-${i + 1}` : r.id, m: TEMAT[r.id], r: r.id, rt: r.t, q: { t, o } })));
 export { kolejne };

@@ -14,6 +14,9 @@ export const niepewne = [
   ['Skurcz gazów i para przy podaniu wody', 'Przeczytana strona UL FSRI wymienia temat bez liczb. Pełny raport czeka na lekturę.', 'Na stronie: brak liczb.'],
   ['Gaszenie pojazdu elektrycznego', 'SZP podaje kąt rozproszenia, odległości i wydajności dla konkretnych prądów.', 'Na stronie: odesłanie do SZP, bez liczb.'],
   ['Wersja programu OSP', 'Otwarty plik ma niewypełnioną datę.', 'Do potwierdzenia, czy to wersja obowiązująca.'],
-  ['Prawo do zestawu pytań KG PSP', 'Zestaw ma klauzulę „do wykorzystania służbowego”.', 'Wszystkie pytania na stronie są własne.'],
+  ['Prawo do zestawu pytań KG PSP', 'Zestaw jest publicznie dostępny na gov.pl, ale ma klauzulę „do wykorzystania służbowego”. Część ilustracji może należeć do producentów sprzętu.', 'Na stronie: pełny zestaw z podanym źródłem. Trzeba potwierdzić zgodę w KG PSP.'],
+  ['Zestaw KG PSP, pytania 131 i 485', 'Dobre odpowiedzi to 56 i 25 minut, a z obliczeń wychodzi 5,6 i 2,5 minuty. Wygląda na zgubiony przecinek.', 'Na stronie: treść z druku i uwaga przy pytaniu.'],
+  ['Zestaw KG PSP, pytanie 1293', 'Klucz podaje, że przyrządy do asekuracji dynamicznej różnią się przede wszystkim ceną.', 'Na stronie: klucz bez zmian i uwaga przy pytaniu.'],
+  ['Zestaw KG PSP, pytania 738 i 1019', 'Pod numerem 738 wydrukowano drugie pytanie, o akumulator 12 V, bez numeru. W 1019 pogrubiona odpowiedź nie ma swojej litery.', 'Na stronie: osobne pytanie 738b i trzy odpowiedzi w 1019.'],
   ['Liczba jednostek OSP w KSRG', 'Strona KG PSP podaje 5363 jednostki (wersja z 10.11.2026). Inne strony komend podają 5085, 5155 i 5284, zależnie od daty.', 'Ciekawostka w rozdziale 10.1. Sprawdzić aktualną liczbę.'],
 ];
