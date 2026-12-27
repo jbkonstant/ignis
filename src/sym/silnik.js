@@ -8,7 +8,7 @@ let real = 0, tR = 0, ostR = 0;
 function takt() {
   const teraz = performance.now(), dt = Math.min(.12, (teraz - zeg) / 1000); zeg = teraz;
   if (gra) { const k = typ === 'elewacja' ? .04 : .05; dlug = Math.min(dlug + dt * tempo, k * 14); const kon = teraz + 55; let n = 0; while (dlug >= k && performance.now() < kon) { m.krok(k); dlug -= k; n++; } tR += n * k; if (teraz - ostR > 1000) { real = tR / ((teraz - ostR) / 1000); tR = 0; ostR = teraz; } if (n) wyslij(); }
-  setTimeout(takt, Math.max(2, 33 - (performance.now() - teraz)));
+  setTimeout(takt, Math.max(8, 33 - (performance.now() - teraz)));
 }
 onmessage = ({ data: d }) => {
   if (d.typ) { typ = d.typ; h = d.h; tempo = d.tempo ?? tempo; wsad = d.wsad; nowy(d.mig); zeg = performance.now(); wyslij(); takt(); }

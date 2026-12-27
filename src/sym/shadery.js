@@ -10,7 +10,7 @@ void main(){
   if (t1 <= t0) { o = vec4(0., 0., 0., 1.); return; }
   float h = (t1 - t0) / kroki, j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); vec3 suma = vec3(0.); float T = 1.;
   for (float i = 0.; i < kroki; i++) {
-    vec3 p = kam + d * (t0 + (i + j) * h); vec3 s1 = vec3(p.x, p.y, p.z) * fak - vec3(0., czas * .035, 0.); float n1 = szum(s1), n2 = szum(s1 * 2.7 + vec3(0., -czas * .05, .3));
+    vec3 p = kam + d * (t0 + (i + j) * h); vec4 ob = max(max(texture(tA, (p.xy + vec2(.15, .12)) / LH), texture(tA, (p.xy - vec2(.15, .12)) / LH)), texture(tA, p.xy / LH)); if (ob.g + ob.b + texture(tB, p.xy / LH).b < .03) continue; vec3 s1 = vec3(p.x, p.y, p.z) * fak - vec3(0., czas * .035, 0.); float n1 = szum(s1), n2 = szum(s1 * 2.7 + vec3(0., -czas * .05, .3));
     vec2 q = p.xy + (vec2(n1, n2) - .5) * vec2(.34, .26); vec2 uv = q / LH; vec4 f = texture(tA, uv), g = texture(tB, uv);
     float gz = zs > 0. ? exp(-pow((p.z - zz) / zs, 2.)) : 1.; float dym = f.g * f.g * smoothstep(.12, .78, n1 * .62 + n2 * .5) * 1.7 * gest * gz * smoothstep(0., .7, p.x) * smoothstep(0., .9, LH.x - p.x) * smoothstep(0., .55, LH.y - p.y + step(bmin.y + 2.2, 0.) * 0.), para = g.b * .8 * gz; dym *= 1. - .93 * smoothstep(.02, .22, f.b);
     // płomień: strefa spalania z obliczeń, kształt języków z szybko unoszącego się szumu

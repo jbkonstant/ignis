@@ -15,13 +15,13 @@ function dom(s) {
   return { szyba };
 }
 export default async function (root) {
-  const [o, s] = uklad(root), ekran = el('div', 'ekran'); o.append(ekran); let d = null, brudne = true, czas = 0; const g0 = new Elewacja().g;
+  const [o, s] = uklad(root), ekran = el('div', 'ekran'); o.append(ekran); let d = null, brudne = true, geo = true, czas = 0; const g0 = new Elewacja().g;
   const w = new Widok(ekran, { opis: 'Ceglana elewacja z oknem, drzwiami i okapem. Dym wypływa z wybranego miejsca z ustawioną prędkością, gęstością i kolorem.', L: E.L, H: E.H, z0: -.72, z1: 1.1, zz: 0, zs: .55, fak: .5, ogien: [5.9, 2, -.9], maska: maskaTekstury(g0), kadr(k, as) { const f = Math.tan(k.fov * Math.PI / 360), dl = Math.max(9 / 2 / (f * as), 3 / f); k.position.set(4.5 - dl * .1, 2.6, dl); k.lookAt(4.5, 2.85, 0); } });
   const D = dom(w.s); w.swiatlo.intensity = 1.5; w.s.environmentIntensity = .55; w.swiatlo.position.set(1, 8, 8);
   let V, G, K, M, R; const L = el('ul', 'hipotezy'); L.setAttribute('aria-live', 'polite'); const S = new Worker(new URL('./silnik.js', import.meta.url), { type: 'module' });
   S.onmessage = ({ data }) => { d = data; w.dane(d); brudne = true; };
   const a = (cisza) => {
-    L.replaceChildren(); const h = [], szyb = V.v > 60, ciem = K.v > 60; w.mo.uniforms.kolor.value = K.v / 100 * 1.25; w.mo.uniforms.gest.value = 1.5 + G.v / 100 * 7; D.szyba.visible = M.v !== 'okno'; brudne = true;
+    L.replaceChildren(); const h = [], szyb = V.v > 60, ciem = K.v > 60; w.mo.uniforms.kolor.value = K.v / 100 * 1.25; w.mo.uniforms.gest.value = 1.5 + G.v / 100 * 7; D.szyba.visible = M.v !== 'okno'; brudne = geo = true;
     if (R.v === 'pulsuje') h.push(['Możliwy niedobór powietrza i ryzyko wstecznego ciągu płomieni.', 'Od jak dawna się pali? Czy pomieszczenie było zamknięte?']);
     if (R.v === 'wciaga') h.push(['Pożar może szybko rosnąć i zasysać powietrze. Możliwy jest też wpływ wiatru.', 'Skąd wieje? Czy ktoś właśnie zrobił otwór po drugiej stronie?']);
     if (M.v !== 'okno' && R.v !== 'wciaga' && V.v > 40) h.push(['Dym wychodzi pod ciśnieniem z zamkniętego miejsca. To opisywana oznaka niedoboru powietrza.', 'Czy szyby są poczerniałe lub gorące?']);
@@ -34,5 +34,5 @@ export default async function (root) {
   V = suwak(s, { t: 'Prędkość wypływu', min: 0, max: 100, krok: 5, v: 70, f: (x) => x < 35 ? 'powolna' : x < 65 ? 'średnia' : 'szybka' }, a); G = suwak(s, { t: 'Gęstość', min: 0, max: 100, krok: 5, v: 60, f: (x) => x < 35 ? 'rzadki' : x < 65 ? 'średni' : 'gęsty' }, a); K = suwak(s, { t: 'Kolor', min: 0, max: 100, krok: 5, v: 65, f: (x) => x < 35 ? 'jasny' : x < 65 ? 'szary' : 'ciemny' }, a);
   M = wybor(s, 'Miejsce wypływu', { okno: 'otwarte okno', drzwi: 'zamknięte drzwi', okap: 'okap dachu' }, 'okno', a); R = wybor(s, 'Ruch', { staly: 'stały', pulsuje: 'pulsuje', wciaga: 'wciągany' }, 'staly', a); s.append(el('h4', '', 'Co to może znaczyć'), L);
   const ws = () => ({ v: V.v, g: G.v, m: M.v, r: R.v }); a(true); S.postMessage({ typ: 'elewacja', tempo: 1.5, wsad: ws() }); S.postMessage({ skok: 5 });
-  const gra = !spokoj(); petla(ekran, (dt) => { if (gra) { czas += dt; } if (!brudne && !gra) return; brudne = false; w.mo.uniforms.czas.value = czas * .7; w.rysuj(); }); if (gra) new IntersectionObserver(([x]) => S.postMessage({ gra: x.isIntersecting })).observe(ekran);
+  const gra = !spokoj(); petla(ekran, (dt) => { if (gra) { czas += dt; } if (!brudne && !gra) return; brudne = false; w.mo.uniforms.czas.value = czas * .7; w.rysuj(geo); geo = false; }); if (gra) new IntersectionObserver(([x]) => S.postMessage({ gra: x.isIntersecting })).observe(ekran);
 }
