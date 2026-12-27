@@ -3,7 +3,7 @@ import { zapisz } from './postep.js';
 export const tasuj = (a) => { a = [...a]; for (let i = a.length; i-- > 1;) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // egzamin: bez wyjaśnienia do końca; w nauce wyjaśnienie każdej odpowiedzi od razu
 export function pytanie(rodzic, r, { egzamin = false, naglowek, po } = {}) {
-  const kg = r.kg, f = el('fieldset', 'pytanie'), lg = el('legend'); if (naglowek) lg.append(el('span', 'nr', naglowek)); lg.append(el('span', '', r.q.t)); f.append(lg); if (r.img) { const g = el('img', 'rys'); g.src = r.img.src; [g.width, g.height] = r.img.wh; g.alt = 'Ilustracja z arkusza do tego pytania'; f.append(g); }
+  const kg = r.kg, f = el('fieldset', 'pytanie'), lg = el('legend'); if (naglowek) lg.append(el('span', 'nr', naglowek)); lg.append(el('span', '', r.q.t)); f.append(lg); if (r.img) { const g = el('img', 'rys'); g.loading = 'lazy'; g.src = r.img.src; [g.width, g.height] = r.img.wh; g.alt = 'Ilustracja z arkusza do tego pytania'; f.append(g); }
   const op = kg ? r.q.o : tasuj(r.q.o), poz = []; let wyb = null, koniec = false;
   op.forEach(([t], i) => { const l = el('label', 'odp'), n = el('input'); n.type = 'radio'; n.name = 'q-' + r.id; n.addEventListener('change', () => { wyb = i; if (egzamin) po?.(op[i][1]); else b.disabled = false; }); l.append(n, el('span', '', (kg ? 'abcdefgh'[i] + ') ' : '') + t)); const d = el('div', 'poz'); d.append(l); poz.push(d); f.append(d); });
   const b = el('button', 'glowny', 'Sprawdź odpowiedź'); b.type = 'button'; b.disabled = true; const w = el('p', 'werdykt'); w.setAttribute('role', 'status');

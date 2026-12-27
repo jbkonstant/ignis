@@ -93,7 +93,7 @@ button:disabled, button:disabled:hover { transform: none; cursor: default; color
 .zakres { margin: 1.6rem 0; } .zakres label { display: block; font-weight: 540; margin-bottom: .4rem; } select { font: inherit; color: inherit; width: 100%; min-height: 54px; padding: .5rem 1rem; border: 1px solid var(--krawedz); border-radius: 17px; background: #fff; }
 .pasek-p { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; } .pasek-p h2 { margin: 0; outline: 0; } #ile { color: var(--cichy); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tor { height: 6px; border-radius: 3px; background: var(--linia); margin: .9rem 0 1.8rem; overflow: hidden; } .tor i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #E0592C, var(--akcent)); transition: width .4s var(--ruch); }
-#pusto { padding: 1.6rem; } #roz { margin-left: auto; } .usuwanie { margin-top: 2.4rem; }
+#pusto { padding: 1.6rem; } #karta .pytanie + .pytanie { border-top: 1px solid var(--linia); padding-top: 2.2rem; } #karta .pytanie { margin-bottom: 2.6rem; } .usuwanie { margin-top: 2.4rem; }
 
 /* pytanie: odpowiedzi są przyciskami */
 .pytanie { border: 0; padding: 0; margin: 0 0 2.4rem; min-width: 0; } .pytanie legend { float: left; width: 100%; padding: 0; font-weight: 500; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.32; margin-bottom: 1.2rem; } .pytanie legend + * { clear: both; }
@@ -142,8 +142,8 @@ input[type=radio] { width: 1.3rem; height: 1.3rem; accent-color: var(--akcent); 
   html { font-size: 95%; } .gora nav { width: 100%; justify-content: space-between; } .gora nav a { flex: auto; justify-content: center; padding: 0 .3rem; font-size: min(1rem, 4.1vw); }
   .ekran { aspect-ratio: 1.45; } .dol-sym { grid-template-columns: minmax(0, 1fr); padding: 1.3rem; } .sym:has(> .obraz) { padding: 0 1.1rem 1rem; } .sym-t { padding: 1.4rem 1.2rem 1.1rem; } .symulator > .nie-pokazuje { padding: 1rem 1.2rem 1.4rem; } .pasek { padding: .9rem 1rem .4rem; }
   .przy-scenie { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; background: #2B0A14; padding: .9rem .8rem .5rem; } .przy-scenie .hot { position: static; margin: 0; translate: none; padding: .3rem; font-size: .95rem; white-space: normal; line-height: 1.2; } .legenda { right: .6rem; top: .6rem; font-size: .85rem; }
-  .dalej .przycisk { width: 100%; } #roz { margin-left: 0; }
+  .dalej .przycisk { width: 100%; }
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .start .w > * { animation: wjazd .9s var(--ruch) both; } .start .w > :nth-child(2) { animation-delay: .1s; } .start .w > :nth-child(3) { animation-delay: .2s; } #karta > * { animation: wjazd .35s var(--ruch); } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .start .w > * { animation: wjazd .9s var(--ruch) both; } .start .w > :nth-child(2) { animation-delay: .1s; } .start .w > :nth-child(3) { animation-delay: .2s; } }
 @keyframes wjazd { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } @view-transition { navigation: none; } }
