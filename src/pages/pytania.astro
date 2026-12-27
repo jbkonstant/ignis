@@ -7,36 +7,39 @@ const dz = Object.fromEntries(dzialy.flatMap((d) => d.tematy.map((t) => [t.id, d
 const wlasne = pytania.map((p) => ({ ...p, d: dz[p.m] }));
 ---
 <Baza tytul="Baza pytań"><div class="w str">
-  <header class="tyt"><h1>Baza pytań</h1><p>1496 pytań z zestawu KG PSP (marzec 2026) i {pytania.length} własnych z wyjaśnieniem każdej odpowiedzi. Wybierz dział, a potem temat.</p></header>
-  <div class="baza" id="baza" data-d={JSON.stringify(wlasne)} data-u={u('/')}>
-    <details class="spis-t" id="spis" open><summary>Zmień temat</summary><nav class="tematy" aria-label="Tematy">
-      <a href="#wszystkie" data-t="wszystkie">Wszystkie <b></b></a>
-      <a href="#powtorki" data-t="powtorki">Powtórki <b></b></a>
-      <span>Działy</span>
-      {dzialy.map((d) => <details class="dzial" name="dzial"><summary data-t={d.id} data-pole="d"><em>{d.t}</em> <b></b></summary>
-        <a href={'#' + d.id} data-t={d.id} data-pole="d" data-nazwa={d.t}>Cały dział <b></b></a>{d.tematy.map((t) => <a href={'#' + t.id} data-t={t.id} data-pole="m">{t.t} <b></b></a>)}</details>)}
-    </nav></details>
+  <header class="tyt"><h1>Baza pytań</h1><p>1496 pytań z zestawu KG PSP (marzec 2026) i {pytania.length} własnych z wyjaśnieniem każdej odpowiedzi. Wybierz dział.</p></header>
+  <div id="baza" data-d={JSON.stringify(wlasne)} data-u={u('/')}>
+  <nav class="menu-d" id="menu" aria-label="Działy">
+    <div class="rzad"><a class="przycisk" href="#wszystkie" data-t="wszystkie">Wszystkie pytania <b></b></a><a class="przycisk" href="#powtorki" data-t="powtorki">Powtórki <b></b></a></div>
+    <ul>{dzialy.map((d) => <li><a class="przycisk" href={'#' + d.id} data-t={d.id} data-pole="d"><span>{d.t}</span><b></b></a></li>)}</ul></nav>
+  <div class="baza" id="nauka" hidden>
+    <div class="spis-t"><a class="wroc" href="#">Wszystkie działy</a><details id="spis" open><summary>Zmień temat</summary><nav class="tematy" aria-label="Tematy">
+      <a href="#wszystkie" data-t="wszystkie" data-nazwa="Wszystkie pytania" hidden>Wszystkie pytania <b></b></a>
+      <a href="#powtorki" data-t="powtorki" hidden>Powtórki <b></b></a>
+      {dzialy.map((d) => <div class="dzial" hidden><a href={'#' + d.id} data-t={d.id} data-pole="d" data-nazwa={d.t}>Cały dział <b></b></a>{d.tematy.map((t) => <a href={'#' + t.id} data-t={t.id} data-pole="m">{t.t} <b></b></a>)}</div>)}
+    </nav></details></div>
     <section><div class="pasek-p"><h2 id="tt" tabindex="-1">Wczytuję pytania…</h2><span id="ile"></span></div><div class="tor"><i id="tor"></i></div>
       <p id="przy" hidden><a id="roz" class="lnk" href="#"></a></p><div id="karta"></div><p id="pusto" class="panel" hidden></p>
       <button type="button" id="wiecej" hidden></button>
-      <p class="mala usuwanie"><button type="button" class="lnk" id="usun">Usuń mój postęp z tej przeglądarki</button> <span id="info" role="status"></span></p></section>
+      </section></div>
+      <p class="mala usuwanie"><button type="button" class="lnk" id="usun">Usuń mój postęp z tej przeglądarki</button> <span id="info" role="status"></span></p>
   </div></div></Baza>
 <script>
   import { pytanie } from '../scripts/pytanie.js'; import { czytaj, usun } from '../scripts/postep.js'; import { wczytaj } from '../scripts/baza.js';
-  const $ = (i: string) => document.getElementById(i)!, B = $('baza'), wlasne: any[] = JSON.parse(B.dataset.d!), L = [...B.querySelectorAll<HTMLElement>('[data-t]')], A = L.filter((x) => x.tagName === 'A');
-  const spis = $('spis') as HTMLDetailsElement, wasko = matchMedia('(max-width: 860px)'); let D: any[] = [], lista: any[] = [], ile = 0, akt = A[0]; const PORCJA = 20;
+  const $ = (i: string) => document.getElementById(i)!, B = $('baza'), wlasne: any[] = JSON.parse(B.dataset.d!), L = [...B.querySelectorAll<HTMLElement>('[data-t]')], A = [...B.querySelectorAll<HTMLElement>('.tematy [data-t]')];
+  const spis = $('spis') as HTMLDetailsElement, wasko = matchMedia('(max-width: 860px)'); let D: any[] = [], lista: any[] = [], ile = 0, akt: HTMLElement | undefined; const PORCJA = 20;
   const zbior = (a: HTMLElement, p: any) => a.dataset.pole ? D.filter((x) => x[a.dataset.pole!] === a.dataset.t) : a.dataset.t === 'powtorki' ? D.filter((x) => p[x.id] === 0) : D;
   const licz = () => { const p = czytaj(); for (const a of L) { const z = zbior(a, p), o = z.filter((x) => p[x.id] === 1).length; a.querySelector('b')!.textContent = a.dataset.t === 'powtorki' || !o ? String(z.length) : `${o}/${z.length}`; }
-    const pow = akt.dataset.t === 'powtorki', o = lista.filter((x) => pow ? p[x.id] === 1 : x.id in p).length; $('ile').textContent = lista.length ? `${pow ? 'Poprawione' : 'Rozwiązane'}: ${o} z ${lista.length}` : ''; $('tor').style.width = lista.length ? o / lista.length * 100 + '%' : '0'; };
+    if (!akt) return; const pow = akt.dataset.t === 'powtorki', o = lista.filter((x) => pow ? p[x.id] === 1 : x.id in p).length; $('ile').textContent = lista.length ? `${pow ? 'Poprawione' : 'Rozwiązane'}: ${o} z ${lista.length}` : ''; $('tor').style.width = lista.length ? o / lista.length * 100 + '%' : '0'; };
   // cały dział to setki pytań, więc lista rośnie porcjami
   const dodaj = () => { for (const r of lista.slice(ile, ile + PORCJA)) pytanie($('karta'), r, { po: licz, naglowek: `${++ile}. ${r.op}` }); const n = Math.min(PORCJA, lista.length - ile); $('wiecej').hidden = n <= 0; $('wiecej').textContent = `Pokaż kolejne: ${n}`; };
-  const wybierz = () => { const p = czytaj(); akt = A.find((x) => x.dataset.t === location.hash.slice(1)) ?? A[0]; for (const x of A) x.removeAttribute('aria-current'); akt.setAttribute('aria-current', 'true'); const g = akt.closest<HTMLDetailsElement>('.dzial'); if (g) g.open = true; if (wasko.matches) spis.open = false;
+  const wybierz = () => { const p = czytaj(); akt = A.find((x) => x.dataset.t === location.hash.slice(1)); $('menu').hidden = !!akt; $('nauka').hidden = !akt; if (!akt) { licz(); return; } for (const x of A) x.removeAttribute('aria-current'); akt.setAttribute('aria-current', 'true'); const g = akt.closest('.dzial'); for (const x of B.querySelectorAll<HTMLElement>('.dzial')) x.hidden = x !== g; for (const x of A.slice(0, 2)) x.hidden = x !== akt; if (wasko.matches) spis.open = false;
     const z = zbior(akt, p); lista = akt.dataset.t === 'powtorki' ? z : [...z.filter((x) => !(x.id in p)), ...z.filter((x) => x.id in p)]; ile = 0; $('karta').replaceChildren();
     $('tt').textContent = akt.dataset.nazwa ?? akt.firstChild!.textContent!.trim(); $('pusto').hidden = lista.length > 0; $('pusto').textContent = 'Nie masz teraz pytań do powtórki. Trafiają tu pytania z błędną odpowiedzią i znikają po dobrej.';
     const w = akt.dataset.pole === 'm' && wlasne.find((x) => x.m === akt.dataset.t), a = $('roz') as HTMLAnchorElement; $('przy').hidden = !w; if (w) { a.href = B.dataset.u + 'kurs/' + w.r; a.textContent = `Najpierw teoria: ${w.rt}`; }
     dodaj(); licz(); };
   $('wiecej').onclick = () => { const n = ile; dodaj(); $('karta').children[n]?.querySelector('input')?.focus(); };
-  addEventListener('hashchange', () => { $('info').textContent = ''; wybierz(); $('tt').scrollIntoView(); });
+  addEventListener('hashchange', () => { $('info').textContent = ''; wybierz(); if (akt) $('tt').scrollIntoView(); else scrollTo(0, 0); });
   $('usun').onclick = () => { usun(); wybierz(); $('info').textContent = 'Postęp usunięty.'; };
   wczytaj(B.dataset.u!, wlasne).catch((e) => { console.error(e); $('info').textContent = 'Zestaw KG PSP nie wczytał się. Widzisz tylko pytania własne. Odśwież stronę, aby spróbować ponownie.'; return wlasne.map((x) => ({ ...x, op: 'Pytanie własne' })); }).then((x) => { D = x; wybierz(); });
 </script>

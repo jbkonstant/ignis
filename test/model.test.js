@@ -37,5 +37,5 @@ test('zestaw KG PSP: komplet 1..1495, każde pytanie w jednym temacie, klucz i r
   for (const q of b) { assert.equal(t.get(q.m), q.d, q.n); assert.ok(q.t.length > 4 && q.o.length > 1 && q.o.every(Boolean) && q.o[q.k], String(q.n)); if (q.i) assert.ok(fs.existsSync(`public/igo/${q.n}.webp`)); }
   for (const r of rozdzialy) assert.ok(t.has(TEMAT[r.id]), r.id);
   // próbka klucza sprawdzona wzrokowo z drukiem
-  for (const [n, k] of [[1, 0], [4, 1], [10, 2], [39, 1], [599, 0], [1019, 1], [1113 - 913, 2], [1378, 1]]) assert.equal(b.find((q) => q.n === n).k, k, String(n));
+  for (const [n, k] of [[1, 0], [4, 1], [10, 2], [39, 1], [599, 0], [1019, 1], [1084, 1], [1113 - 913, 2], [1378, 1]]) assert.equal(b.find((q) => q.n === n).k, k, String(n));
 });
