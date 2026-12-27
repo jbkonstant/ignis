@@ -1,0 +1,5 @@
+---
+import Baza from '../layouts/Baza.astro'; import { niepewne } from '../dane/niepewne.js';
+---
+<Baza tytul="Do sprawdzenia"><div class="waska"><h1>Do sprawdzenia przez instruktora</h1><p>Lista miejsc, w których źródła się różnią albo brakuje potwierdzenia. Do czasu ich rozstrzygnięcia strona jest wersją roboczą.</p>
+  <ol class="niepewne">{niepewne.map(([a, b, c]) => <li><h2>{a}</h2><p>{b}</p><p class="mala">{c}</p></li>)}</ol></div></Baza>

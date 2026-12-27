@@ -1,0 +1,14 @@
+export const symulatory = {
+  czworokat: { t: 'Zabierz jeden bok', z: 'Zmniejszaj po kolei każdy element i sprawdź, kiedy płomień gaśnie.', nie: 'Prawdziwych progów dla konkretnych materiałów. Pokazuje tylko zasadę: brak jednego boku przerywa spalanie płomieniowe.' },
+  promieniowanie: { t: 'Odległość a promieniowanie', z: 'Odsuwaj się od pożaru i porównaj wynik z odniesieniami.', nie: 'Kształtu płomieni, dymu między Tobą a ogniem ani warstwy gazów pod sufitem. Zakłada, że 30% mocy to promieniowanie z jednego punktu. To założenie modelu, a nie granica bezpiecznej odległości.' },
+  swiece: { t: 'Moc a temperatura', z: 'Dodawaj świece i patrz, co się zmienia, a co nie.', nie: 'Wzajemnego ogrzewania się płomieni stojących blisko siebie.' },
+  mieszkanie: { t: 'Przekrój mieszkania', z: 'Uruchom pożar, a potem zmieniaj drzwi, okno i wodę. Sprawdź, co daje inna kolejność.', nie: 'Wiatru, konkretnych mebli, miejscowych płomieni ani warunków przeżycia. Nie pokazuje zapalenia nagromadzonych gazów jako wybuchu. Liczby to rząd wielkości, a nie prognoza i nie próg wejścia.' },
+  mieszanina: { t: 'Za ubogo, w sam raz, za bogato', z: 'Zmieniaj ilość gazów pożarowych i dopływ powietrza przy obecnym źródle zapłonu.', nie: 'Prawdziwych granic dla dymu, bo jego skład stale się zmienia. Skala jest umowna.' },
+  dym: { t: 'Czytanie dymu', z: 'Ustaw to, co widzisz, i zobacz, jakie pytania warto zadać.', nie: 'Pewnej diagnozy. Dwa różne pożary mogą dać podobny dym, a wiatr i para wodna zmieniają obraz.' },
+  prad: { t: 'Prąd wody i porywanie powietrza', z: 'Zmień kształt, ruch i długość strumienia.', nie: 'Ilości powietrza w litrach. Pokazuje tylko kierunek zmian opisany w badaniach. Wagi czynników są umowne.' },
+  linia: { t: 'Linia gaśnicza', z: 'Ustaw linię i zobacz, skąd bierze się ciśnienie na pompie.', nie: 'Zagięć, rozdzielacza, zużytych węży i uderzenia wodnego. Wynik porównaj z dopuszczalnym ciśnieniem swojego węża i pompy.' },
+  aparat: { t: 'Aparat powietrzny', z: 'Ustaw własne zużycie i czas dojścia. Zobacz, kiedy trzeba zawrócić.', nie: 'Nieszczelności, stresu, pomocy drugiej osobie i odchyleń gazu przy wysokim ciśnieniu. Nie służy do planowania prawdziwego wejścia.' },
+  pojazd: { t: 'Pojazd elektryczny 3D', z: 'Obróć auto, odsłoń wnętrze i wybierz element.', nie: 'Żadnego konkretnego modelu. Układ jest typowy, a w Twoim aucie może być inny. Dlatego nie ma tu miejsc „bezpiecznych do cięcia”.' },
+  zastep: { t: 'Ilu ludzi, ile rot', z: 'Zmień liczbę ratowników w zastępie.', nie: 'Zasad przydziału zadań w Twojej jednostce.' },
+  kierowanie: { t: 'Rosnące siły', z: 'Dodawaj zastępy i grupę specjalistyczną.', nie: 'Decyzji konkretnej osoby. Przejście między kompanią a batalionem jest uproszczone, bo zależy od struktury pododdziałów, a nie tylko od liczby zastępów.' },
+};

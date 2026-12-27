@@ -1,0 +1,12 @@
+---
+import Baza from '../layouts/Baza.astro'; import { u } from '../dane/strona.js';
+---
+<Baza tytul="Jak liczona jest symulacja"><div class="waska"><h1>Jak liczona jest symulacja</h1>
+  <p>Przekrój mieszkania nie jest animacją. Komputer lub telefon rozwiązuje na bieżąco uproszczone równania ruchu gazów w siatce o oczku 8 cm.</p>
+  <h2>Co jest w modelu</h2><ul>
+    <li>Wypór: gorący gaz jest lżejszy i płynie w górę.</li><li>Rozszerzanie się gazu przy ogrzewaniu i kurczenie przy chłodzeniu.</li><li>Spalanie ograniczone wymieszaniem paliwa z powietrzem i ilością tlenu. Z kilograma tlenu powstaje 13,1 MJ (reguła Thorntona).</li><li>Gromadzenie się niespalonych gazów, dymu i pary.</li><li>Oddawanie ciepła ścianom i przez promieniowanie.</li><li>Zapalenie kolejnych przedmiotów, gdy gorąca warstwa mocno promieniuje w dół.</li></ul>
+  <h2>Czego brakuje</h2><ul>
+    <li>Trzeciego wymiaru. Obliczenia dotyczą jednego przekroju, a głębię dodaje tylko obraz.</li><li>Wiatru, nieszczelności konkretnego budynku i prawdziwych mebli.</li><li>Małych wirów, które są mniejsze niż oczko siatki.</li><li>Składu dymu, w tym stężenia czadu.</li></ul>
+  <h2>Co sprawdzono</h2><p>Testy uruchamiane przy każdej zmianie strony sprawdzają kierunek i skalę zjawisk:</p><ul>
+    <li>w zamkniętym mieszkaniu tlen spada, a pożar słabnie,</li><li>model nie spala więcej tlenu, niż było go w mieszkaniu,</li><li>otwarcie drzwi bez wody podnosi moc i temperaturę, jak w <a href="https://fsri.org/research/study-coordinated-fire-attack-utilizing-acquired-structures">badaniach UL FSRI</a>,</li><li>woda podana razem z otwarciem zapobiega temu wzrostowi,</li><li>gorące gazy wypływają górą drzwi, a powietrze wpływa dołem.</li></ul>
+  <h2>Do czego nie wolno jej używać</h2><p>Model nie był porównany punkt po punkcie z pomiarami z pożarów. Liczby pokazują rząd wielkości. Nie nadaje się do projektowania, ekspertyz ani planowania działań. Wartości przyjęte w modelu są na liście <a href={u('/do-sprawdzenia')}>do sprawdzenia</a>.</p></div></Baza>

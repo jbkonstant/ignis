@@ -1,0 +1,29 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { NAZWA, REPO, u } from '../dane/strona.js';
+const { tytul, ciemna = false, opis = 'Bezpłatna, interaktywna nauka teorii pożarnictwa po polsku: mechanizmy, symulatory i pytania z wyjaśnieniami.' } = Astro.props;
+const menu = [['/#kursy', 'Kursy'], ['/rady', 'Rady i ciekawostki'], ['/powtorki', 'Powtórki'], ['/egzamin', 'Egzamin próbny'], ['/zrodla', 'Źródła']];
+const tu = Astro.url.pathname.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{tytul ? `${tytul} – ${NAZWA}` : `${NAZWA}: nauka teorii pożarnictwa`}</title>
+  <meta name="description" content={opis} />
+  {/* Usuń po weryfikacji treści przez instruktora. */}
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href={u('/ikona.svg')} type="image/svg+xml" />
+</head>
+<body class={ciemna ? 'ciemna' : ''}>
+  <a class="pomin" href="#tresc">Przejdź do treści</a>
+  <p class="ostrzezenie"><strong>Wersja robocza, przed weryfikacją instruktora.</strong> <span>Strona uczy teorii. Nie zastępuje szkolenia, ćwiczeń, instrukcji sprzętu ani poleceń dowódcy.</span></p>
+  <header class="gora"><a class="nazwa" href={u('/')}>{NAZWA}</a>
+    <nav aria-label="Główna">{menu.map(([h, t]) => <a href={u(h)} aria-current={tu.endsWith(h) ? 'page' : undefined}>{t}</a>)}</nav></header>
+  <main id="tresc"><slot /></main>
+  <footer class="dol"><p>Strona jest niezależna. Nie jest prowadzona ani zatwierdzona przez PSP, OSP ani inną służbę.</p>
+    <nav aria-label="Dokumenty"><a href={u('/do-sprawdzenia')}>Do sprawdzenia</a><a href={u('/regulamin')}>Regulamin</a><a href={u('/prywatnosc')}>Prywatność</a><a href={REPO + '/issues'}>Zgłoś błąd</a></nav></footer>
+  <script>import '../scripts/symulatory.js';</script>
+</body>
+</html>

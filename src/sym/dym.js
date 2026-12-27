@@ -1,0 +1,38 @@
+// Elewacja: dym liczony tym samym rodzajem modelu, oglądany z zewnątrz.
+import { Widok, T, RoundedBoxGeometry, maskaTekstury, tekstura, losowe } from './widok3d.js';
+import { E, Elewacja } from './pole.js';
+import { uklad, suwak, wybor, el, petla, spokoj } from './ui.js';
+function dom(s) {
+  const g = new T.Group(); s.add(g); const r = losowe(17), mat = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: .9, ...o }), b = (x0, x1, y0, y1, z0, z1, m) => { const q = new T.Mesh(new T.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m); q.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); q.castShadow = q.receiveShadow = true; g.add(q); return q; };
+  const ceg = tekstura(1024, 1024, (c, W, H) => { c.fillStyle = '#857a74'; c.fillRect(0, 0, W, H); const h = 32, w = 128; for (let j = 0; j < H / h; j++) for (let i = -1; i < W / w + 1; i++) { const v = .8 + r() * .35, k = r(); c.fillStyle = `rgb(${104 * v + k * 12 | 0},${66 * v | 0},${58 * v | 0})`; c.fillRect(i * w + (j % 2) * w / 2 + 2, j * h + 2, w - 5, h - 5); for (let n = 0; n < 14; n++) { c.fillStyle = `rgba(${r() < .5 ? '20,5,5' : '230,190,170'},${r() * .13})`; c.fillRect(i * w + (j % 2) * w / 2 + 2 + r() * (w - 9), j * h + 2 + r() * (h - 9), 3 + r() * 6, 2 + r() * 3); } } });
+  const mur = (x0, x1, y0, y1) => { const m = mat(0xffffff, { map: ceg.clone() }); m.map.repeat.set((x1 - x0) / 2.1, (y1 - y0) / 2.1); m.map.offset.set(x0 / 2.1, y0 / 2.1); b(x0, x1, y0, y1, -.9, -.6, m); };
+  const [ox0, ox1, oy0, oy1] = E.zr.okno, [dx0, dx1, dy0, dy1] = E.zr.drzwi; mur(1, dx0, .1, 3.6); mur(dx0, dx1, dy1, 3.6); mur(dx1, ox0, .1, 3.6); mur(ox0, ox1, .1, oy0); mur(ox0, ox1, oy1, 3.6); mur(ox1, 8, .1, 3.6);
+  const jasny = mat(0xe8ddd2, { roughness: .6 }), ciem = mat(0x150a0c); b(ox0 - .12, ox1 + .12, oy0 - .1, oy0, -.75, -.48, jasny); b(ox0 - .1, ox1 + .1, oy1, oy1 + .16, -.75, -.56, jasny); for (const x of [ox0, (ox0 + ox1) / 2 - .03, ox1 - .06]) b(x, x + .06, oy0, oy1, -.78, -.7, jasny); b(ox0, ox1, oy0, oy0 + .06, -.78, -.7, jasny); b(ox0, ox1, oy1 - .06, oy1, -.78, -.7, jasny); b(1, 8, .1, 3.6, -1.6, -1.5, ciem);
+  const szk = new T.MeshPhysicalMaterial({ color: 0x5b6f78, roughness: .08, metalness: .2, transparent: true, opacity: .75 }), szyba = b(ox0 + .06, ox1 - .06, oy0 + .06, oy1 - .06, -.755, -.745, szk);
+  const drz = new T.Group(); const sk = new T.Mesh(new RoundedBoxGeometry(dx1 - dx0 - .1, dy1 - dy0 - .06, .06, 3, .01), mat(0x5a1527, { roughness: .45 })); sk.position.set((dx0 + dx1) / 2, (dy0 + dy1) / 2 - .02, -.68); sk.castShadow = sk.receiveShadow = true; for (const [y, h] of [[.55, .6], [1.45, .95]]) { const q = new T.Mesh(new RoundedBoxGeometry(.62, h, .03, 3, .01), mat(0x6d1d32, { roughness: .4 })); q.position.set((dx0 + dx1) / 2, dy0 + y, -.645); drz.add(q); } const kl = new T.Mesh(new T.SphereGeometry(.035, 20, 14), mat(0xd2b98a, { metalness: .9, roughness: .25 })); kl.position.set(dx1 - .16, 1.05, -.6); drz.add(sk, kl); g.add(drz); for (const [x0, x1, y0, y1] of [[dx0, dx0 + .05, dy0, dy1], [dx1 - .05, dx1, dy0, dy1], [dx0, dx1, dy1 - .05, dy1]]) b(x0, x1, y0, y1, -.72, -.57, jasny); b(dx0 - .25, dx1 + .25, 0, .1, -.6, .1, mat(0x8a7c76)); b(dx0 - .2, dx1 + .2, dy1 + .22, dy1 + .3, -.6, .2, mat(0x4b3a3d));
+  const dach = tekstura(512, 512, (c, W, H) => { c.fillStyle = '#3f3033'; c.fillRect(0, 0, W, H); for (let j = 0; j < 8; j++) for (let i = -1; i < 9; i++) { const v = .8 + r() * .4; c.fillStyle = `rgb(${70 * v | 0},${50 * v | 0},${53 * v | 0})`; c.beginPath(); c.roundRect(i * 64 + (j % 2) * 32 + 1, j * 64 + 3, 61, 66, [0, 0, 16, 16]); c.fill(); c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(i * 64 + (j % 2) * 32, j * 64, 64, 5); } }, 7, 2.2); const da = b(.55, 8.45, 0, .1, -3.1, 0, mat(0xffffff, { map: dach })); da.position.set(4.5, 4.45, -1.5); da.rotation.x = .56; b(.55, 8.45, 3.6, 3.72, -.9, -.2, jasny); b(.55, 8.45, 3.68, 3.78, -.24, -.12, mat(0x4b3a3d));
+  const tr = b(-6, 15, -.1, 0, -9, 4, mat(0x4c3b3c, { roughness: 1 })); tr.castShadow = false; b(6.9, 7.3, 4.6, 5.55, -2.2, -1.8, mat(0xffffff, { map: ceg }));
+  return { szyba };
+}
+export default async function (root) {
+  const [o, s] = uklad(root), ekran = el('div', 'ekran'); o.append(ekran); let d = null, brudne = true, czas = 0; const g0 = new Elewacja().g;
+  const w = new Widok(ekran, { opis: 'Ceglana elewacja z oknem, drzwiami i okapem. Dym wypływa z wybranego miejsca z ustawioną prędkością, gęstością i kolorem.', L: E.L, H: E.H, z0: -.72, z1: 1.1, zz: 0, zs: .55, fak: .5, ogien: [5.9, 2, -.9], maska: maskaTekstury(g0), kadr(k, as) { const f = Math.tan(k.fov * Math.PI / 360), dl = Math.max(9 / 2 / (f * as), 3 / f); k.position.set(4.5 - dl * .1, 2.6, dl); k.lookAt(4.5, 2.85, 0); } });
+  const D = dom(w.s); w.swiatlo.intensity = 1.5; w.s.environmentIntensity = .55; w.swiatlo.position.set(1, 8, 8);
+  let V, G, K, M, R; const L = el('ul', 'hipotezy'); L.setAttribute('aria-live', 'polite'); const S = new Worker(new URL('./silnik.js', import.meta.url), { type: 'module' });
+  S.onmessage = ({ data }) => { d = data; w.dane(d); brudne = true; };
+  const a = (cisza) => {
+    L.replaceChildren(); const h = [], szyb = V.v > 60, ciem = K.v > 60; w.mo.uniforms.kolor.value = K.v / 100 * 1.25; w.mo.uniforms.gest.value = 1.5 + G.v / 100 * 7; D.szyba.visible = M.v !== 'okno'; brudne = true;
+    if (R.v === 'pulsuje') h.push(['Możliwy niedobór powietrza i ryzyko wstecznego ciągu płomieni.', 'Od jak dawna się pali? Czy pomieszczenie było zamknięte?']);
+    if (R.v === 'wciaga') h.push(['Pożar może szybko rosnąć i zasysać powietrze. Możliwy jest też wpływ wiatru.', 'Skąd wieje? Czy ktoś właśnie zrobił otwór po drugiej stronie?']);
+    if (M.v !== 'okno' && R.v !== 'wciaga' && V.v > 40) h.push(['Dym wychodzi pod ciśnieniem z zamkniętego miejsca. To opisywana oznaka niedoboru powietrza.', 'Czy szyby są poczerniałe lub gorące?']);
+    if (szyb && ciem && M.v === 'okno' && R.v !== 'wciaga') h.push(['Szybki i ciemny dym bywa opisywany jako zapowiedź rozgorzenia.', 'Czy przyspiesza i ciemnieje z każdą chwilą?']);
+    if (V.v < 35 && K.v < 40 && R.v === 'staly') h.push(['Wczesny etap pożaru albo dym z oddalonego pomieszczenia.', 'Gdzie jest źródło? Czy to może być para wodna?']);
+    if (!h.length) h.push(['Obraz nie wskazuje jednego wyjaśnienia.', 'Co zmieniło się w ciągu ostatniej minuty? Co widać z drugiej strony?']);
+    for (const [x, y] of h) { const l = el('li'); l.append(el('strong', '', x), el('span', '', 'Zapytaj: ' + y)); L.append(l); }
+    if (cisza !== true) { S.postMessage({ wsad: ws() }); if (spokoj()) S.postMessage({ skok: 4 }); }
+  };
+  V = suwak(s, { t: 'Prędkość wypływu', min: 0, max: 100, krok: 5, v: 70, f: (x) => x < 35 ? 'powolna' : x < 65 ? 'średnia' : 'szybka' }, a); G = suwak(s, { t: 'Gęstość', min: 0, max: 100, krok: 5, v: 60, f: (x) => x < 35 ? 'rzadki' : x < 65 ? 'średni' : 'gęsty' }, a); K = suwak(s, { t: 'Kolor', min: 0, max: 100, krok: 5, v: 65, f: (x) => x < 35 ? 'jasny' : x < 65 ? 'szary' : 'ciemny' }, a);
+  M = wybor(s, 'Miejsce wypływu', { okno: 'otwarte okno', drzwi: 'zamknięte drzwi', okap: 'okap dachu' }, 'okno', a); R = wybor(s, 'Ruch', { staly: 'stały', pulsuje: 'pulsuje', wciaga: 'wciągany' }, 'staly', a); s.append(el('h4', '', 'Co to może znaczyć'), L);
+  const ws = () => ({ v: V.v, g: G.v, m: M.v, r: R.v }); a(true); S.postMessage({ typ: 'elewacja', tempo: 1.5, wsad: ws() }); S.postMessage({ skok: 5 });
+  const gra = !spokoj(); petla(ekran, (dt) => { if (gra) { czas += dt; } if (!brudne && !gra) return; brudne = false; w.mo.uniforms.czas.value = czas * .7; w.rysuj(); }); if (gra) new IntersectionObserver(([x]) => S.postMessage({ gra: x.isIntersecting })).observe(ekran);
+}

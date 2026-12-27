@@ -1,0 +1,21 @@
+---
+import Baza from '../layouts/Baza.astro';
+import { rozdzialy } from '../dane/rozdzialy.js';
+const d = rozdzialy.map(({ id, q }) => ({ id, q }));
+---
+<Baza tytul="Egzamin próbny"><div class="waska"><h1>Egzamin próbny</h1>
+  <p>15 losowych pytań, każde z jedną dobrą odpowiedzią. Wyjaśnienia zobaczysz na końcu.</p>
+  <p>To pytania własne, ułożone na podstawie programów szkolenia KG PSP. Prawdziwy egzamin ma inne pytania i inny zakres. Próg 70% pochodzi z programu szkolenia podstawowego OSP.</p>
+  <button type="button" class="glowny" id="start">Rozpocznij</button><form id="test" data-d={JSON.stringify(d)} hidden></form><p id="wynik" role="status" tabindex="-1"></p></div></Baza>
+<script>
+  import { pytanie, tasuj } from '../scripts/pytanie.js';
+  const f = document.getElementById('test') as HTMLFormElement, s = document.getElementById('start')!, w = document.getElementById('wynik')!, N = 15;
+  s.addEventListener('click', () => {
+    f.replaceChildren(); w.textContent = ''; f.hidden = false; s.hidden = true;
+    const q = tasuj(JSON.parse(f.dataset.d!)).slice(0, N).map((r: any, i: number) => pytanie(f, r, { egzamin: true, naglowek: `Pytanie ${i + 1} z ${N}` }));
+    const b = document.createElement('button'); b.type = 'submit'; b.className = 'glowny'; b.textContent = 'Zakończ i pokaż wynik'; f.append(b); let ost = false;
+    f.onsubmit = (e) => { e.preventDefault(); const brak = q.filter((x: any) => !x.jest).length; if (brak && !ost) { ost = true; w.textContent = `Bez odpowiedzi: ${brak}. Wróć do nich albo naciśnij przycisk jeszcze raz.`; return; }
+      const ok = q.filter((x: any) => x.ujawnij()).length, pr = Math.round(ok / N * 100); b.remove(); s.textContent = 'Nowy zestaw'; s.hidden = false; w.textContent = `Wynik: ${ok} z ${N} (${pr}%). ${pr >= 70 ? 'To powyżej progu 70%.' : 'To poniżej progu 70%.'} Błędne pytania trafiły do powtórek, a wyjaśnienia są pod każdym pytaniem.`; w.focus(); };
+    f.querySelector('input')?.focus();
+  });
+</script>

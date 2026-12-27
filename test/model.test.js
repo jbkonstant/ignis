@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Mieszkanie } from '../src/sym/pole.js';
+import { linia, strata100, odwrotBezPunktu, powietrze, poziom } from '../src/sym/wzory.js';
+import { rozdzialy } from '../src/dane/rozdzialy.js';
+import { zrodla } from '../src/dane/zrodla.js';
+import { rady, ciekawostki, poPozarze, wDomu, inne } from '../src/dane/rady.js';
+
+// jeden pożar przy zamkniętych drzwiach, potem trzy różne decyzje w 240. sekundzie
+function do_(m, t, h = []) { while (m.t < t) { m.krok(.05); if (Math.round(m.t * 20) % 40 === 0) h.push(m.pomiar()); } return h; }
+const max = (h, k) => Math.max(...h.map((x) => x[k])), zam = new Mieszkanie(.08), hz = do_(zam, 240);
+const kopia = () => { const m = new Mieszkanie(.08); for (const k of ['T', 'O', 'F', 'S', 'P', 'Tw', 'u', 'v', 'p', 'q']) m.g[k].set(zam.g[k]); m.g.t = zam.g.t; for (const k of ['wiek', 'plom', 'wt', 'zuz', 'moc']) m[k] = zam[k]; m.zap.set(zam.zap); return m; };
+
+test('zamknięte mieszkanie: tlen spada, pożar słabnie, zbierają się gazy', () => { const p = hz.at(-1); assert.ok(p.tlen < 10, 'tlen ' + p.tlen); assert.ok(p.moc < max(hz, 'moc') / 3); assert.ok(p.gazy > .02); });
+test('model nie spala więcej tlenu, niż było w mieszkaniu', () => { const powietrze = 1.2 * 6.7 * 2.6 * 3.6; assert.ok(zam.zuz < powietrze * .232 * 13.1e6 * 1.15, String(zam.zuz)); });
+const o = kopia(); o.otworz(1, 0); const ho = do_(o, 330), w = kopia(); w.otworz(1, 0); w.woda = 200; const hw = do_(w, 330);
+test('otwarcie drzwi bez wody podnosi moc i temperaturę', () => { assert.ok(max(ho, 'moc') > hz.at(-1).moc + 700, String(max(ho, 'moc'))); assert.ok(max(ho, 'sufit') > hz.at(-1).sufit + 150); });
+test('woda razem z otwarciem zapobiega wzrostowi', () => { assert.ok(hw.at(-1).moc < 300, String(hw.at(-1).moc)); assert.ok(hw.at(-1).sufit < ho.at(-1).sufit / 2); });
+test('górą drzwi wypływają gazy, dołem napływa powietrze', () => { const sr = (y) => { let s = 0; for (let i = 0; i < 200; i++) { o.krok(.05); s += o.g.predkosc(2.32, .32 + y)[0]; } return s; }; assert.ok(sr(1.85) < 0); assert.ok(sr(.25) > 0); });
+test('skala temperatur: poniżej 1250 °C', () => assert.ok(max([...hz, ...ho], 'sufit') < 1250));
+test('linia, powietrze, kierowanie', () => {
+  assert.equal(strata100('W52', 200), .7); assert.ok(Math.abs(linia({ q: 200, l75: 0, l52: 100, h: 10, pradownica: 5 }).pompa - 6.7) < 1e-9);
+  assert.equal(odwrotBezPunktu(300), 180); assert.equal(powietrze({ p: 300, butla: 6, q: 60, dojscie: 5, mnoznik: 1 }).odwrot, 110); assert.equal(poziom(1, true), 'taktyczny'); assert.equal(poziom(1, false), 'interwencyjny');
+});
+test('treść: każdy akapit i rada ma źródło, pytanie ma jedną dobrą odpowiedź', () => {
+  for (const r of rozdzialy) { for (const [, z] of r.p) for (const k of z.split(' ')) assert.ok(zrodla[k], r.nr + ' ' + k); assert.equal(r.q.o.filter((x) => x[1]).length, 1, r.nr); assert.ok(r.q.o.every((x) => x[2])); }
+  const id = new Set(rozdzialy.map((r) => r.id)); for (const k of [...Object.keys(rady), ...Object.keys(ciekawostki)]) assert.ok(id.has(k), k);
+  for (const x of [...Object.values(rady), ...Object.values(ciekawostki), ...poPozarze, ...wDomu, ...inne]) assert.ok(zrodla[x[1]]);
+});

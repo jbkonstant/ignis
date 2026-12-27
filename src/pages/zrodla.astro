@@ -1,0 +1,8 @@
+---
+import Baza from '../layouts/Baza.astro';
+import { zrodla } from '../dane/zrodla.js'; import { SPRAWDZONO } from '../dane/strona.js';
+---
+<Baza tytul="Źródła"><div class="waska"><h1>Źródła</h1><p>Każdy akapit w rozdziałach odsyła do dokumentu z tej listy. „Sprawdzono” oznacza, że otwarto dokument i przeczytano część potrzebną do rozdziału, a nie całość.</p>
+  <ul class="lista-zrodel">{Object.values(zrodla).map((z) => <li><a href={z.u}>{z.t}</a><span>{z.d}. Sprawdzono {SPRAWDZONO}.</span><span>{z.l}</span></li>)}</ul>
+  <h2>Otwarte oprogramowanie</h2><p>Three.js (licencja MIT), Astro (licencja MIT), krój pisma Archivo (SIL Open Font License).</p>
+  <h2>Modele 3D</h2><p>Z biblioteki Khronos glTF Sample Assets, zmniejszone na potrzeby strony:</p><ul><li>„Car Concept”, Eric Chadwick, Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>. Nadwozie pokazane jako przezroczyste, dodano własny układ wysokiego napięcia.</li><li>„GlamVelvetSofa”, Eric Chadwick, Wayfair, <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>.</li><li>„Sheen Chair”, Eric Chadwick, Wayfair, CC0.</li><li>„Diffuse Transmission Plant”, Rico Cilliers (CC0), materiały Eric Chadwick, Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>.</li></ul></div></Baza>

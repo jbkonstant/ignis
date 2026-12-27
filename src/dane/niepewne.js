@@ -1,0 +1,18 @@
+export const niepewne = [
+  ['Napięcie w pojazdach', 'Zestaw KG PSP z 2026 r. podaje 200–400 V dla hybrydy. SZP nr 4 podaje ok. 200–950 V po stronie akumulatora i 400–650 V na silniku.', 'Na stronie: zakres z SZP.'],
+  ['Zanik napięcia po odłączeniu', 'Zestaw: 8–12 minut. SZP: od kilku do kilkunastu minut.', 'Na stronie: zakres z SZP i karta ratownicza.'],
+  ['Odległość kluczyka bezdotykowego', 'Zestaw: 15 m. SZP: co najmniej ok. 5 m u niektórych producentów.', 'Na stronie: tylko opis różnicy.'],
+  ['Definicja rozgorzenia', 'Zestaw KG PSP w jednym pytaniu opisuje nim zapalenie gazów pod sufitem, w innych przejście całego pomieszczenia w spalanie.', 'Na stronie: drugie znaczenie, z opisem różnicy.'],
+  ['Liczba faz pożaru', 'W zestawie jest model trójfazowy i czterofazowy.', 'Na stronie: oba, bez wskazania obowiązującego.'],
+  ['Opaska uciskowa', 'Zestaw: po wykorzystaniu wszystkich innych sposobów. Trzeba porównać z wytycznymi ERC 2025.', 'Rozdział nie jest opublikowany.'],
+  ['Ciśnienie odwrotu', 'Jedyny odczytany wzór pochodzi z dobrych praktyk KW PSP w Poznaniu.', 'Na stronie: oznaczony jako praktyka wojewódzka.'],
+  ['Zużycie powietrza przez strażaka', 'Brak przeczytanego polskiego źródła z wartościami.', 'Suwak bez wartości zalecanej.'],
+  ['Straty ciśnienia W52 i W75', 'Tabela z prezentacji z 2018 r. W źródle wartość dla W75 przy 400 l/min jest oznaczona znakiem zapytania.', 'Ta wartość jest wyliczona z sąsiednich.'],
+  ['Czytanie dymu', 'Oznaki pochodzą ze źródła brytyjskiego. Polski program wymienia rozpoznanie, ale nie tę metodę.', 'Do potwierdzenia, czy i jak uczy się jej w Polsce.'],
+  ['Próba temperatury krótkim podaniem wody', 'Źródło brytyjskie wymienia brak spadających kropel jako oznakę rozgorzenia. UL FSRI ostrzega, że krótkie podanie nie pokazuje temperatury gazów.', 'Na stronie: rada według UL FSRI. Trzeba ustalić, czego uczy się w Polsce.'],
+  ['Stałe modelu mieszkania', 'Szybkość wzrostu pożaru, straty ciepła, powstawanie dymu i skuteczność wody są dobrane tak, by zgadzał się kierunek i rząd wielkości. Model jest dwuwymiarowy.', 'Do przejrzenia przez osobę znającą modelowanie pożarów.'],
+  ['Skurcz gazów i para przy podaniu wody', 'Przeczytana strona UL FSRI wymienia temat bez liczb. Pełny raport czeka na lekturę.', 'Na stronie: brak liczb.'],
+  ['Gaszenie pojazdu elektrycznego', 'SZP podaje kąt rozproszenia, odległości i wydajności dla konkretnych prądów.', 'Na stronie: odesłanie do SZP, bez liczb.'],
+  ['Wersja programu OSP', 'Otwarty plik ma niewypełnioną datę.', 'Do potwierdzenia, czy to wersja obowiązująca.'],
+  ['Prawo do zestawu pytań KG PSP', 'Zestaw ma klauzulę „do wykorzystania służbowego”.', 'Wszystkie pytania na stronie są własne.'],
+];

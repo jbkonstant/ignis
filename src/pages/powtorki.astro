@@ -1,0 +1,16 @@
+---
+import Baza from '../layouts/Baza.astro';
+import { rozdzialy } from '../dane/rozdzialy.js';
+import { u } from '../dane/strona.js';
+const d = rozdzialy.map(({ id, nr, t, q }) => ({ id, nr, t, q }));
+---
+<Baza tytul="Powtórki błędów"><div class="waska"><h1>Powtórki błędów</h1><p>Tu wracają pytania, na które ostatnio padła błędna odpowiedź. Po dobrej odpowiedzi pytanie znika z listy.</p>
+  <div id="lista" data-d={JSON.stringify(d)} data-u={u('/kurs/')}></div><p id="pusto" hidden>Nie masz teraz pytań do powtórki. Odpowiedz na pytania w rozdziałach albo spróbuj egzaminu.</p>
+  <button type="button" id="usun">Usuń mój postęp z tej przeglądarki</button><p id="info" role="status"></p></div></Baza>
+<script>
+  import { pytanie } from '../scripts/pytanie.js'; import { czytaj, usun } from '../scripts/postep.js';
+  const l = document.getElementById('lista')!, p = czytaj(), d = JSON.parse(l.dataset.d!).filter((x: any) => p[x.id] === 0);
+  document.getElementById('pusto')!.hidden = d.length > 0;
+  for (const r of d) { const s = document.createElement('div'); const a = document.createElement('a'); a.href = l.dataset.u + r.id; a.textContent = `Wróć do rozdziału ${r.nr} ${r.t}`; pytanie(s, r); s.append(a); l.append(s); }
+  document.getElementById('usun')!.addEventListener('click', () => { usun(); l.replaceChildren(); document.getElementById('pusto')!.hidden = false; document.getElementById('info')!.textContent = 'Postęp usunięty.'; });
+</script>
